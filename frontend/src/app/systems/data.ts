@@ -91,7 +91,7 @@ export const BUILD_LOOP = [
   {
     step: 'Tests and evals',
     detail:
-      'Deterministic code gets tests; model output gets an eval. Docu-Sync scores itself on 11 dimensions; CreditPulse ships 15 unit + 105 integration tests.',
+      'Deterministic code gets tests; model output gets an eval. Docu-Sync scores change detection on 6 dimensions and update generation on 5; CreditPulse runs unit, integration and load tests (939 requests, 0 failures, 62 ms p95).',
     evidence: 'docu-sync/services/api/eval.py · CreditPulse/tests/',
   },
   {
@@ -224,7 +224,7 @@ export const SYSTEMS: System[] = [
     repo: 'https://github.com/Anshitaa/DocumentSync',
     promptingWouldBe: 'Upload two screenshots to a chatbot, ask it to "update my README", and copy-paste whatever comes back.',
     thisDoes:
-      'Grounds a vision model with pixel-level SSIM, retrieves only the README sections that matter, forces structured JSON with a confidence score, opens a PR instead of writing to main, and scores its own output on 11 dimensions.',
+      'Grounds a vision model with pixel-level SSIM, retrieves only the README sections that matter, forces structured JSON with a confidence score, opens a PR instead of writing to main, and scores its own output with two rubrics: 6 dimensions for change detection, 5 for update generation.',
     nodes: [
       {
         id: 'in', label: 'Before / after', tech: 'multipart upload', layer: 'data',
@@ -271,15 +271,15 @@ export const SYSTEMS: System[] = [
         emits: 'PR #1 opened on branch docu-sync/auto-update',
       },
       {
-        id: 'eval', label: 'Eval suite', tech: 'eval.py · 11 dimensions', layer: 'eval',
+        id: 'eval', label: 'Eval suite', tech: 'eval.py · 6 + 5 dimensions', layer: 'eval',
         what: '3 test cases (identical images, before→after, reversed) scored on 6 detection and 5 generation dimensions, including semantic quality, confidence validity and RAG use.',
         why: 'The identical-images case checks the system can say “nothing changed”. A pipeline that always finds something is broken.',
-        emits: '3 cases × 11 dims scored → verdict',
+        emits: '3 cases × (6 + 5) dims scored → verdict',
       },
     ],
     receipts: [
       { value: '4', label: 'pipeline stages' },
-      { value: '11', label: 'eval dimensions' },
+      { value: '6 + 5', label: 'eval dimensions, two rubrics' },
       { value: '3', label: 'eval cases incl. a null case' },
       { value: 'top-3', label: 'retrieved README sections' },
       { value: '0-1', label: 'confidence on every output' },
@@ -300,10 +300,10 @@ export const SYSTEMS: System[] = [
         { from: 'in', to: 'vision' },
         { from: 'ssim', to: 'vision', label: 'boxes + score' },
         { from: 'vision', to: 'rag', label: 'change_summary' },
-        { from: 'rag', to: 'gen', label: 'top-3 sections' },
+        { from: 'rag', to: 'gen', label: 'top 3' },
         { from: 'gen', to: 'conf', label: 'JSON' },
         { from: 'conf', to: 'pr', label: 'branch + PR' },
-        { from: 'eval', to: 'gen', label: 'scores 11 dims', dashed: true },
+        { from: 'eval', to: 'gen', label: 'scores 6 + 5 dims', dashed: true },
       ],
     },
     gallery: [
@@ -328,10 +328,10 @@ export const SYSTEMS: System[] = [
         emits: 'transactions.raw → alerts.fraud',
       },
       {
-        id: 'feat', label: 'Feature store', tech: 'PySpark · Feast · Redis', layer: 'data',
-        what: 'Streaming velocity features materialised to a Feast online store in Redis, over a raw/staging/mart/audit warehouse.',
-        why: 'Pre-computed features are what make sub-100ms p99 inference possible.',
-        emits: 'velocity features → Redis online store',
+        id: 'feat', label: 'Streaming features', tech: 'Spark Structured Streaming', layer: 'data',
+        what: 'Spark reads transactions.raw and computes per-account velocity and amount features in micro-batches, upserted into PostgreSQL feature tables through a staging table.',
+        why: 'Features are computed once on the stream, so scoring reads them instead of recomputing them per request.',
+        emits: 'velocity features → mart feature tables',
       },
       {
         id: 'model', label: 'Scoring', tech: 'XGBoost · Isolation Forest · SHAP', layer: 'model',
@@ -365,9 +365,9 @@ export const SYSTEMS: System[] = [
       },
       {
         id: 'api', label: 'API + tests', tech: 'FastAPI · pytest', layer: 'infra',
-        what: '16 routes with a WebSocket score feed; 15 unit + 105 integration tests including Kafka → Spark → Postgres end-to-end.',
+        what: 'FastAPI routes with a WebSocket score feed; unit, integration and load tests, including Kafka → Spark → Postgres end to end. Load test: 939 requests, 0 failures, 62 ms p95.',
         why: 'An ML system is software. It gets the same test discipline.',
-        emits: '120 tests · ws://…/ws/scores',
+        emits: '939 requests · 0 failures · 62 ms p95',
       },
     ],
     receipts: [
@@ -376,22 +376,22 @@ export const SYSTEMS: System[] = [
       { value: '3', label: 'decision bands' },
       { value: '5', label: 'agent tools' },
       { value: '8', label: 'regulatory docs indexed' },
-      { value: '120', label: 'unit + integration tests' },
+      { value: '62 ms', label: 'p95 latency, 939-request load test' },
     ],
     decisions: [
-      { id: 'D1', decision: 'Feast + Redis online store', rationale: 'Feature lookup, not computation, on the hot path.' },
+      { id: 'D1', decision: 'Idempotent micro-batch upserts', rationale: 'Spark writes a staging table, then INSERT … ON CONFLICT, so a replayed batch never double counts.' },
       { id: 'D2', decision: 'Three bands, not a binary', rationale: 'Ambiguous cases go to a human.' },
       { id: 'D3', decision: 'Counterfactuals per decision', rationale: 'Adverse-action reasons people can act on.' },
       { id: 'D4', decision: 'Report both AUCs', rationale: 'Honest about synthetic-data limits.' },
       { id: 'FIX', decision: 'Calibrated before banding', rationale: 'Class re-weighting put the mean fraud score at 79% vs a 12.5% base rate, flagging everything. Isotonic calibration + thresholds set by alert budget on validation data.' },
     ],
-    stack: ['Kafka', 'PySpark', 'Feast', 'Redis', 'dbt', 'XGBoost', 'SHAP', 'Dice-ML', 'Fairlearn', 'MLflow', 'LangChain', 'FAISS', 'FastAPI', 'React', 'pytest'],
+    stack: ['Kafka', 'Spark Structured Streaming', 'PostgreSQL', 'XGBoost', 'SHAP', 'Dice-ML', 'Fairlearn', 'MLflow', 'LangChain', 'FAISS', 'FastAPI', 'React', 'pytest'],
     diagram: {
       lanes: ['Stream', 'Score', 'Govern', 'Serve'],
       pos: { tx: [0, 0], feat: [1, 0], model: [1, 1], cf: [2, 1], gov: [0, 2], review: [2, 2], api: [1, 3], agent: [2, 3] },
       edges: [
-        { from: 'tx', to: 'feat', label: 'transactions.raw' },
-        { from: 'feat', to: 'model', label: 'Redis lookup' },
+        { from: 'tx', to: 'feat', label: 'raw topic' },
+        { from: 'feat', to: 'model', label: 'feature rows' },
         { from: 'model', to: 'cf', label: 'per decision' },
         { from: 'model', to: 'gov', label: 'parity · PSI' },
         { from: 'model', to: 'review', label: 'score 40-75' },
@@ -510,11 +510,11 @@ export const PRIMITIVES: { name: string; meaning: string; cells: Record<string, 
   },
   {
     name: 'State', meaning: 'Decisions persist and can be replayed.',
-    cells: { talentlens: 'raw/staging/mart/audit + SCD-2', docusync: 'Branch per update', creditpulse: 'Feast online store + audit schema', thesis: 'Versioned V1 / V3 outputs' },
+    cells: { talentlens: 'raw/staging/mart/audit + SCD-2', docusync: 'Branch per update', creditpulse: 'PostgreSQL feature tables + audit schema', thesis: 'Versioned V1 / V3 outputs' },
   },
   {
     name: 'Evaluation', meaning: 'Output is scored, not eyeballed.',
-    cells: { talentlens: 'MLflow runs + PSI drift', docusync: '11-dimension eval.py', creditpulse: '120 tests + both AUCs', thesis: 'BH-FDR + 4 validity checks' },
+    cells: { talentlens: 'MLflow runs + PSI drift', docusync: 'Two-rubric eval.py (6 + 5)', creditpulse: 'Load-tested API + both AUCs', thesis: 'BH-FDR + 4 validity checks' },
   },
   {
     name: 'Guardrails', meaning: 'Rules decide what reaches a user.',

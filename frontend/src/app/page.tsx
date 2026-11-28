@@ -108,7 +108,7 @@ const EXPERIENCE = [
     role: 'Research Assistant',
     org: 'Arizona State University',
     place: 'Tempe, AZ',
-    dates: 'Feb 2024 to Present',
+    dates: 'Aug 2024 to Present',
     points: [
       'Delivered a national study of whether federal disaster declarations change US birth rates over 1.5M+ birth records across 28 years, building automated Python pipelines that raised data granularity 200x.',
       'Caught an error in my own method, where the birth-rate measure was picking up shifts in county age makeup rather than real change, then rebuilt it on an age-standardized denominator, validated it at r = 0.996 and re-ran the study.',

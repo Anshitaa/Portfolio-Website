@@ -13,8 +13,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://anshitabhardwaj.vercel.app"),
   title: "Anshita Bhardwaj | AI engineer",
-  description: "I build AI that ships as systems, not prompts: agentic ML platforms, real-time fraud scoring and causal inference. M.S. Data Science, ASU. New York.",
+  description: "I design and ship AI systems with retrieval, evaluation and a human in the loop: an agentic workforce platform, real-time fraud scoring and a causal-inference thesis. M.S. Data Science, ASU. New York.",
+  openGraph: {
+    type: "website",
+    siteName: "Anshita Bhardwaj",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
