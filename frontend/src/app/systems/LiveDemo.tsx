@@ -100,45 +100,45 @@ export default function LiveDemo({ api }: { api: string }) {
   const maxShap = score ? Math.max(...score.top_features.map(f => Math.abs(f.shap_value)), 0.01) : 1;
 
   return (
-    <div className="rounded-2xl border border-purple-200 bg-white overflow-hidden">
+    <div className="rounded-3xl border border-purple-200 bg-white overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-600">
             <span className={`h-2 w-2 rounded-full ${status === 'waking' ? 'bg-amber-400 animate-pulse' : status === 'error' ? 'bg-rose-500' : 'bg-emerald-500'}`} />
             Live demo
           </p>
-          <p className="mt-1 text-sm text-gray-600">
-            The deployed model scores a synthetic transaction and explains its decision with SHAP.
+          <p className="mt-1 text-base text-gray-600">
+            Send a made-up card payment to the real model and see its decision, and why.
           </p>
         </div>
         <button
           onClick={run}
           disabled={status === 'scoring'}
-          className="rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:bg-gray-300">
-          {status === 'scoring' ? 'Scoring…' : status === 'error' ? 'Try again' : score ? 'Score another' : 'Score a transaction'}
+          className="rounded-full bg-gray-900 px-6 py-3 text-base font-semibold text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:bg-gray-300">
+          {status === 'scoring' ? 'Scoring…' : status === 'error' ? 'Try again' : score ? 'Score another' : 'Score a payment'}
         </button>
       </div>
 
       <div className="px-5 py-5">
         {status === 'waking' && (
-          <p className="text-sm text-gray-600">
+          <p className="text-base text-gray-600">
             Waking the service ({waitedS}s). It runs on free hosting that sleeps when idle, so the first request can take up to a minute. You can click the button now and it will score as soon as the service is up.
           </p>
         )}
         {status === 'error' && (
-          <p className="text-sm text-gray-600">
+          <p className="text-base text-gray-600">
             The service is taking longer than usual to wake. Click Try again, or run it locally from the repo.
           </p>
         )}
         {status !== 'waking' && status !== 'error' && !score && (
-          <p className="text-sm text-gray-600">Ready. Each click draws a new transaction from a seeded replay pool.</p>
+          <p className="text-base text-gray-600">Ready. Each click picks a new made-up payment.</p>
         )}
 
         {sample && score && (
-          <div className="grid gap-6 md:grid-cols-[260px_1fr]">
+          <div className="grid gap-6 md:grid-cols-[320px_1fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Transaction</p>
-              <dl className="mt-2 space-y-1.5 text-sm">
+              <p className="text-sm font-semibold uppercase tracking-wider text-gray-500">Payment</p>
+              <dl className="mt-3 space-y-2 text-base">
                 {[
                   ['Amount', `$${sample.amount.toFixed(2)}`],
                   ['Merchant', label(sample.merchant_category)],
@@ -163,18 +163,18 @@ export default function LiveDemo({ api }: { api: string }) {
                 <span className="text-2xl font-bold tabular-nums text-gray-900">
                   {(score.fraud_probability * 100).toFixed(1)}%
                 </span>
-                <span className="text-sm text-gray-500">fraud probability</span>
+                <span className="text-sm text-gray-500">chance of fraud</span>
                 <span className="ml-auto text-xs text-gray-500 tabular-nums">
                   {score.inference_latency_ms.toFixed(1)} ms inference
                 </span>
               </div>
 
-              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-gray-500">Why (SHAP reason codes)</p>
+              <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-gray-500">Why the model decided this</p>
               <ul className="mt-2 space-y-2">
                 {score.top_features.map(f => {
                   const up = f.shap_value > 0;
                   return (
-                    <li key={f.feature} title={f.description} className="grid grid-cols-[150px_1fr_60px] items-center gap-3 text-sm">
+                    <li key={f.feature} title={f.description} className="grid grid-cols-[190px_1fr_64px] items-center gap-3 text-base">
                       <span className="truncate text-gray-700">{label(f.feature)}</span>
                       <span className="h-2 rounded-full bg-gray-100">
                         <span
@@ -189,14 +189,14 @@ export default function LiveDemo({ api }: { api: string }) {
                   );
                 })}
               </ul>
-              <p className="mt-3 text-xs text-gray-500">Red pushes toward fraud, green pushes away.</p>
+              <p className="mt-3 text-xs text-gray-500">Red bars push the score toward fraud; green bars push it away.</p>
             </div>
           </div>
         )}
       </div>
 
       <p className="border-t border-gray-100 bg-gray-50 px-5 py-2.5 text-xs text-gray-500">
-        FastAPI service in Docker on Render, serving the trained XGBoost model.{' '}
+        The trained model runs as a FastAPI service in Docker, hosted on Render.{' '}
         <a href={`${api}/docs`} target="_blank" rel="noopener noreferrer" className="font-medium text-purple-600 hover:text-purple-800">
           API docs →
         </a>

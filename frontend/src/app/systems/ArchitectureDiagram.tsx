@@ -3,11 +3,11 @@
 import { LAYER_STYLES, type System } from './data';
 
 // Grid geometry (SVG user units)
-const NODE_W = 212;
-const NODE_H = 68;
-const COL_GAP = 318;
-const ROW_GAP = 124;
-const PAD_X = 126; // room for lane labels on the left
+const NODE_W = 250;
+const NODE_H = 78;
+const COL_GAP = 372;
+const ROW_GAP = 136;
+const PAD_X = 150; // room for lane labels on the left
 const PAD_Y = 34;
 
 const center = (col: number, row: number) => ({
@@ -44,7 +44,7 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="w-full h-auto min-w-[720px] select-none"
+      className="w-full h-auto min-w-[820px] select-none"
       role="img"
       aria-label={`${system.name} architecture diagram`}
     >
@@ -64,7 +64,7 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
           <g key={lane}>
             <rect x={8} y={y} width={width - 16} height={ROW_GAP - 6} rx={12}
               fill={row % 2 ? '#ffffff' : '#f8f7fc'} />
-            <text x={22} y={y + 20 + NODE_H / 2 + 5} fontSize={13} fontWeight={600}
+            <text x={22} y={y + 20 + NODE_H / 2 + 5} fontSize={15} fontWeight={700}
               fill="#6b7280" letterSpacing="0.05em">
               {lane.toUpperCase()}
             </text>
@@ -93,7 +93,7 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
         const lit = cursor >= 0 && reached(e.from) && reached(e.to);
         const mx = bend ? 0.25 * p1.x + 0.5 * ctrl.x + 0.25 * p2.x : (p1.x + p2.x) / 2;
         const my = bend ? 0.25 * p1.y + 0.5 * ctrl.y + 0.25 * p2.y : (p1.y + p2.y) / 2;
-        const lw = e.label ? e.label.length * 7.1 + 14 : 0;
+        const lw = e.label ? e.label.length * 8.1 + 18 : 0;
         return (
           <g key={`${e.from}-${e.to}`}>
             <path
@@ -109,9 +109,9 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
             </path>
             {e.label && (
               <g>
-                <rect x={mx - lw / 2} y={my - 11} width={lw} height={22} rx={11}
+                <rect x={mx - lw / 2} y={my - 13} width={lw} height={26} rx={13}
                   fill="#ffffff" stroke={e.dashed ? '#c4b5fd' : '#e5e7eb'} />
-                <text x={mx} y={my + 4} fontSize={12} textAnchor="middle"
+                <text x={mx} y={my + 5} fontSize={13.5} textAnchor="middle"
                   fill={e.dashed ? '#6d28d9' : '#374151'} fontFamily="var(--font-geist-mono), monospace">
                   {e.label}
                 </text>
@@ -153,9 +153,9 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
               strokeWidth={isSel ? 2.25 : 1.25}
               className="transition-all duration-300" />
             <rect x={x} y={y + 10} width={3.5} height={NODE_H - 20} rx={1.75} fill={s.hex} />
-            <text x={x + 16} y={y + 28} fontSize={16} fontWeight={600} fill="#111827">{n.label}</text>
-            <text x={x + 16} y={y + 50} fontSize={12.5} fill="#374151">
-              {n.tech.length > 29 ? n.tech.slice(0, 28) + '…' : n.tech}
+            <text x={x + 16} y={y + 33} fontSize={19} fontWeight={700} fill="#111827">{n.label}</text>
+            <text x={x + 16} y={y + 58} fontSize={14} fill="#4b5563">
+              {n.tech.length > 30 ? n.tech.slice(0, 29) + '…' : n.tech}
             </text>
             {done && (
               <g>

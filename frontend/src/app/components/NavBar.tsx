@@ -5,19 +5,29 @@ import { useEffect, useState } from 'react';
 
 const navLinks = [
   { href: '#work', label: 'Projects' },
-  { href: '/systems', label: 'AI Systems' },
   { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Work Experience' },
-  { href: '#research', label: 'Research Papers' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#research', label: 'Research' },
   { href: '#contact', label: 'Contact' },
 ];
 
 export default function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState<string | null>(null);
 
+  // Highlight the section currently on screen
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      let found: string | null = null;
+      for (const l of navLinks) {
+        const el = document.querySelector(l.href);
+        if (el && el.getBoundingClientRect().top - 120 <= 0) found = l.href;
+      }
+      setCurrent(found);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -35,21 +45,26 @@ export default function NavBar() {
         scrolled ? 'border-b border-gray-200' : 'border-b border-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-        <a href="#top" className="text-sm font-semibold tracking-tight hover:text-purple-600">
+      <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+        <a href="#top" className="text-base font-bold tracking-tight hover:text-purple-600">
           Anshita <span className="text-purple-600">Bhardwaj</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm text-gray-600">
-          {navLinks.map(link =>
-            link.href.startsWith('/') ? (
-              <Link key={link.href} href={link.href} className="hover:text-purple-600">{link.label}</Link>
-            ) : (
-              <a key={link.href} href={link.href} className="hover:text-purple-600">{link.label}</a>
-            )
-          )}
+        <nav className="hidden md:flex items-center gap-1 text-[15px]">
+          {navLinks.map(link => (
+            <a key={link.href} href={link.href}
+              aria-current={current === link.href ? 'location' : undefined}
+              className={`rounded-full px-4 py-2 font-semibold transition-colors
+                ${current === link.href ? 'bg-purple-50 text-purple-700' : 'text-gray-700 hover:bg-gray-100'}`}>
+              {link.label}
+            </a>
+          ))}
+          <Link href="/systems"
+            className="ml-2 rounded-full border border-purple-200 px-4 py-2 font-semibold text-purple-700 hover:bg-purple-50">
+            How my projects work
+          </Link>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
-            className="rounded-full bg-purple-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-purple-700">
+            className="ml-1 rounded-full bg-purple-600 px-5 py-2 text-sm font-semibold text-white hover:bg-purple-700">
             Resume
           </a>
         </nav>
@@ -71,12 +86,16 @@ export default function NavBar() {
         <nav className="md:hidden border-t border-gray-100 px-4 pb-3 pt-2 flex flex-col">
           {navLinks.map(link => (
             <a key={link.href} href={link.href} onClick={() => setIsMenuOpen(false)}
-              className="py-2.5 text-sm font-medium text-gray-700 hover:text-purple-600">
+              className="py-2.5 text-base font-medium text-gray-700 hover:text-purple-600">
               {link.label}
             </a>
           ))}
+          <Link href="/systems" onClick={() => setIsMenuOpen(false)}
+            className="py-2.5 text-base font-semibold text-purple-700">
+            How my projects work
+          </Link>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
-            className="py-2.5 text-sm font-semibold text-purple-600">
+            className="py-2.5 text-base font-semibold text-purple-600">
             Resume
           </a>
         </nav>
