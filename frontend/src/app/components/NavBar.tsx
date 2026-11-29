@@ -61,7 +61,7 @@ export default function NavBar() {
           ))}
           <Link href="/systems"
             className="ml-2 rounded-full border border-violet-200 px-4 py-2 font-semibold text-violet-800 hover:bg-violet-50">
-            How my projects work
+            AI Workflow
           </Link>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
             className="ml-1 rounded-full bg-violet-700 px-5 py-2 text-sm font-semibold text-white hover:bg-violet-800">
@@ -92,7 +92,7 @@ export default function NavBar() {
           ))}
           <Link href="/systems" onClick={() => setIsMenuOpen(false)}
             className="py-2.5 text-base font-semibold text-violet-800">
-            How my projects work
+            AI Workflow
           </Link>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
             className="py-2.5 text-base font-semibold text-violet-700">

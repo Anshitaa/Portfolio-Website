@@ -3,7 +3,6 @@ import { personalInfoQuery, publicationsQuery } from '@/lib/queries';
 import Image from 'next/image';
 import Link from 'next/link';
 import NavBar from './components/NavBar';
-import TypingAnimation from './components/TypingAnimation';
 import ContactForm from './components/ContactForm';
 
 // ─── Type Definitions ────────────────────────────────────────────────────────
@@ -99,11 +98,17 @@ const MORE_PROJECTS = [
   { title: 'NYC taxi graph analysis', note: 'Turns trip records into a network and ranks the busiest transit hubs', stack: 'Neo4j · Docker', url: 'https://github.com/Anshitaa/NYC-Taxi-Graph-ETL-Pipeline-Neo4j-Docker' },
 ];
 
+const CORE_SKILLS = ['Python', 'SQL', 'Machine Learning', 'Statistics & Causal Inference', 'LLMs, RAG & Agents', 'Data Engineering'];
+
 const SKILL_GROUPS = [
-  { area: 'AI assistants and LLM systems', skills: 'Agents that use tools (LangChain, LangGraph), retrieval over documents (RAG, FAISS), structured outputs, and the OpenAI, Gemini and Claude APIs', where: 'TalentLens · CreditPulse · Docu-Sync' },
-  { area: 'Checking AI output', skills: 'Grading rubrics, confidence calibration, human review steps, drift monitoring, explanations with SHAP, and fairness audits with Fairlearn', where: 'Docu-Sync · CreditPulse · TalentLens' },
-  { area: 'Machine learning and statistics', skills: 'XGBoost, PyTorch, scikit-learn, Optuna, regression discontinuity and hypothesis testing', where: 'Thesis · TalentLens · CreditPulse' },
-  { area: 'Data and infrastructure', skills: 'Python, SQL, Kafka, Spark, PostgreSQL and dbt, FastAPI, Docker, Kubernetes, MLflow and AWS', where: 'All three platforms' },
+  { area: 'Machine learning', icon: '◆', skills: ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'XGBoost', 'Isolation Forest', 'LSTM', 'BERT', 'Hugging Face', 'OpenCV', 'Computer vision', 'Deep learning'], where: 'TalentLens · CreditPulse · Escorts Kubota · JustDial' },
+  { area: 'LLMs and AI agents', icon: '✦', skills: ['LangChain', 'RAG', 'FAISS', 'ChromaDB', 'OpenAI API', 'Gemini API', 'Tool-using agents', 'Model Context Protocol (MCP)', 'Structured outputs', 'GraphRAG', 'Neo4j knowledge graphs', 'LLM evaluation'], where: 'TalentLens · CreditPulse · Docu-Sync' },
+  { area: 'Statistics and causal inference', icon: '∑', skills: ['Biostatistics', 'Regression discontinuity', 'Causal inference', 'A/B testing', 'Hypothesis testing', 'Experimental design', 'Age-standardised rates', 'Subgroup analysis', 'Imputation', 'R'], where: 'M.S. thesis · ASU research' },
+  { area: 'Responsible AI and MLOps', icon: '◎', skills: ['SHAP', 'Fairlearn', 'Drift detection (PSI)', 'Model calibration', 'MLflow', 'Human-in-the-loop review', 'Model evaluation'], where: 'TalentLens · CreditPulse · Readmission model' },
+  { area: 'Data engineering', icon: '▤', skills: ['PostgreSQL', 'SQL Server', 'MySQL', 'MongoDB', 'BigQuery', 'dbt', 'Spark / PySpark', 'Kafka', 'Airflow', 'Databricks', 'Flink', 'Hadoop', 'Hive'], where: 'TalentLens · CreditPulse · Anomaly detection' },
+  { area: 'Cloud and deployment', icon: '☁', skills: ['AWS (S3, Lambda, EC2, EKS)', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'Terraform', 'FastAPI', 'Vercel', 'Render'], where: 'Every live demo on this site' },
+  { area: 'Languages', icon: '{ }', skills: ['Python', 'SQL', 'R', 'Java', 'Scala', 'Go', 'C / C++', 'C#', 'TypeScript', 'JavaScript', 'Bash'], where: 'Across projects and coursework' },
+  { area: 'Web and BI', icon: '▦', skills: ['React', 'Next.js', 'ASP.NET', 'Angular', 'Tableau', 'Power BI', 'Excel'], where: 'This portfolio · dashboards at JustDial' },
 ];
 
 const EXPERIENCE = [
@@ -113,8 +118,8 @@ const EXPERIENCE = [
     place: 'Tempe, AZ',
     dates: 'Aug 2024 to Present',
     points: [
-      'Delivered a national study of whether federal disaster declarations change US birth rates, using more than 1.5 million birth records across 28 years. I built automated Python pipelines that made the data 200 times more detailed.',
-      'Found a flaw in my own method: the birth-rate measure was picking up changes in who lived in a county, not real changes in births. I rebuilt it with an age-standardised rate, confirmed it agreed with the observed data (r = 0.996) and re-ran the study.',
+      'Designed and ran a 28-year regression discontinuity study of whether federal disaster declarations change US fertility, using more than 1.5 million birth records. I built automated Python pipelines that made the data 200 times more detailed.',
+      "Found a flaw in my own method: the measure used crude birth counts, so changes in a county's age mix looked like changes in fertility. I rebuilt it as an age-standardised fertility rate, validated the imputed data at r = 0.996 and re-ran the study.",
     ],
   },
   {
@@ -140,12 +145,6 @@ const EXPERIENCE = [
 
 const EMAIL_FALLBACK = 'anshita.inbox@gmail.com';
 
-const HERO_ROLES = [
-  'M.S. Data Science @ ASU',
-  'Machine Learning Engineer',
-  'AI Systems Developer',
-  'Data Scientist',
-];
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -169,15 +168,14 @@ export default async function Home() {
                 Anshita Bhardwaj
               </span>
             </h1>
-            <div className="mt-4 text-xl sm:text-2xl min-h-[2.5rem] flex items-center">
-              <TypingAnimation texts={HERO_ROLES} className="text-violet-700 font-semibold" />
-            </div>
-            <p className="mt-6 max-w-2xl text-xl text-gray-600 leading-relaxed">
-              I build AI systems that people can trust. They look things up instead of guessing, check their own
-              output, and leave the final decision to a person. Recent work includes an HR analytics platform, a
-              real-time fraud detector and an AI documentation assistant, all with live demos below. I am completing
-              an M.S. in Data Science at Arizona State University.
+            <p className="mt-5 text-2xl sm:text-3xl font-bold text-violet-700">Data Scientist</p>
+            <p className="mt-6 max-w-2xl text-xl text-gray-700 leading-relaxed">
+              I&apos;m a data scientist who builds machine learning and AI systems that people can trust with real
+              decisions. At Escorts Kubota, my forecasting and predictive-maintenance models cut inventory costs by 10%
+              and equipment downtime by 30%. I want to bring that same rigour to a team where models shape what
+              happens next.
             </p>
+            <p className="mt-3 text-base text-gray-500">M.S. Data Science, Arizona State University</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 text-base text-gray-500">
               <a href={`mailto:${email}`} className="flex items-center gap-1.5 hover:text-violet-700">
@@ -221,7 +219,7 @@ export default async function Home() {
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h6v6H4zM14 12h6v6h-6zM10 9h2a2 2 0 012 2v4" />
                 </svg>
-                See how my projects work
+                AI Workflow
               </Link>
             </div>
           </div>
@@ -305,22 +303,24 @@ export default async function Home() {
           {/* Thesis */}
           <article className="grid lg:grid-cols-2 overflow-hidden rounded-2xl border border-gray-200 bg-white">
             <div className="p-7 sm:p-10 flex flex-col">
-              <p className="text-sm font-semibold uppercase tracking-wider text-gray-400">M.S. thesis · cause and effect</p>
-              <h3 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Do disasters change birth rates?</h3>
+              <p className="text-sm font-semibold uppercase tracking-wider text-gray-400">M.S. thesis · biostatistics and causal inference</p>
+              <h3 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Effects of Natural Disasters on Fertility in the United States</h3>
               <p className="mt-4 text-lg text-gray-700 leading-relaxed">
-                I compared births in the months just before and just after every FEMA disaster declaration, across
-                US counties from 2007 to 2024. Nationally there is no effect. Broken down, winter storms lower births
-                and low-income counties are hit hardest. The map shows where.
+                A temporal regression discontinuity study of 1.5 million US birth records from 2007 to 2024. I compared
+                age-standardised fertility in the months just before and just after every FEMA disaster declaration.
+                The national average sits near zero because different disasters cancel out; broken down, winter storms
+                lower fertility by 3.52% and low-income counties are hit hardest.
               </p>
               <div className="mt-6 border-l-4 border-violet-300 pl-5">
                 <p className="text-sm font-semibold uppercase tracking-wider text-violet-700">The hard call</p>
                 <p className="mt-1.5 text-base text-gray-800 leading-relaxed">
-                  Halfway through, I found my birth-rate measure was picking up people moving away after disasters,
-                  not changes in births. I rebuilt it and re-ran everything; 30.4% of the estimates changed direction.
+                  Halfway through, I found my first measure was picking up changes in each county&apos;s age mix, not
+                  changes in fertility. I rebuilt it as an age-standardised rate and re-ran everything; 30.4% of the
+                  estimates changed direction.
                 </p>
               </div>
               <dl className="mt-7 grid grid-cols-3 gap-4">
-                {[['3,227', 'counties'], ['25,531', 'county and disaster pairs'], ['−3.52%', 'births after winter storms']].map(([v, l]) => (
+                {[['3,227', 'counties'], ['25,531', 'county and disaster pairs'], ['−3.52%', 'fertility after winter storms']].map(([v, l]) => (
                   <div key={l}>
                     <dt className="sr-only">{l}</dt>
                     <dd className="text-3xl font-extrabold tabular-nums tracking-tight">{v}</dd>
@@ -339,7 +339,7 @@ export default async function Home() {
                 alt="Map of US states showing the change in fertility after winter storm declarations"
                 width={1600} height={698} className="w-full h-auto" sizes="(min-width: 1024px) 740px, 100vw" />
               <p className="px-6 pb-5 pt-2 text-sm text-slate-300">
-                Change in births after winter storms, by state. Red marks a decline; most of it sits in the
+                Change in fertility after winter storms, by state. Red marks a decline; most of it sits in the
                 Northern Plains and New England.
               </p>
             </Link>
@@ -375,12 +375,24 @@ export default async function Home() {
         <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Skills</h2>
           <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
-          <div className="mt-10 divide-y divide-gray-200 border-y border-gray-200">
+          <div className="mt-8 flex flex-wrap gap-3">
+            {CORE_SKILLS.map(c => (
+              <span key={c} className="rounded-full bg-violet-700 px-5 py-2.5 text-lg font-bold text-white shadow-sm">{c}</span>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {SKILL_GROUPS.map(g => (
-              <div key={g.area} className="grid md:grid-cols-[300px_1fr_auto] gap-2 md:gap-10 py-6">
-                <p className="text-lg font-bold">{g.area}</p>
-                <p className="text-lg text-gray-700 leading-relaxed">{g.skills}</p>
-                <p className="text-base text-violet-800 md:text-right md:whitespace-nowrap">{g.where}</p>
+              <div key={g.area} className="group flex flex-col rounded-3xl border border-gray-200 bg-gray-50/60 p-6 hover:border-violet-300 hover:bg-white hover:shadow-lg transition-all">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-base font-bold text-violet-800" aria-hidden="true">{g.icon}</span>
+                  <h3 className="text-xl font-bold text-gray-900">{g.area}</h3>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {g.skills.map(sk => (
+                    <span key={sk} className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[15px] font-medium text-gray-800 group-hover:border-violet-200">{sk}</span>
+                  ))}
+                </div>
+                <p className="mt-auto pt-5 text-sm font-medium text-violet-700">Used in: {g.where}</p>
               </div>
             ))}
           </div>
