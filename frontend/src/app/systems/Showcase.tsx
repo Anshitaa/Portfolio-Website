@@ -539,31 +539,30 @@ export default function Showcase() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-violet-950 via-[#2a1065] to-indigo-950 text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-violet-500/25 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 left-1/4 h-[420px] w-[420px] rounded-full bg-indigo-500/20 blur-3xl" />
-        <div className={`${WRAP} relative pt-16 sm:pt-24 pb-16`}>
-          <p className="text-sm font-semibold uppercase tracking-wider text-violet-300">AI engineering · system design</p>
-          <h1 className="mt-4 text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.02] max-w-5xl">
+      <section className="relative overflow-hidden border-b border-gray-200 bg-gradient-to-b from-violet-50/70 via-white to-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(#c4b5fd_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
+        <div className={`${WRAP} relative pt-16 sm:pt-24 pb-16 sm:pb-20`}>
+          <p className={EYEBROW}>AI workflow · system design</p>
+          <h1 className="mt-4 text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.02] text-gray-900 max-w-5xl">
             A prompt is a request.
             <br />
-            <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">A workflow is a system.</span>
+            <span className="text-violet-700">A workflow is a system.</span>
           </h1>
-          <p className="mt-7 max-w-3xl text-xl sm:text-2xl text-violet-100/90 leading-relaxed">
+          <p className="mt-7 max-w-3xl text-xl sm:text-2xl text-gray-600 leading-relaxed">
             Four projects, each built so a person can trust the result. The AI looks things up instead of guessing,
-            its output is checked before anyone sees it, and a person makes the final call. Pick a project and step
-            through it to see what each part does and why I built it that way.
+            its output is checked before anyone sees it, and a person makes the final call.
           </p>
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {SYSTEMS.map((s, i) => (
               <a key={s.id} href={`#${s.id}`} onClick={e => { e.preventDefault(); goSystem(s.id); }}
-                className="group rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-left backdrop-blur hover:border-violet-300/60 hover:bg-white/10 transition-all">
+                className="group relative flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md">
                 <span className="flex items-center justify-between">
-                  <span className="font-mono text-sm text-violet-300">0{i + 1}</span>
-                  <span className="text-violet-200 transition-transform group-hover:translate-x-1">→</span>
+                  <span className="font-mono text-sm text-gray-400">0{i + 1}</span>
+                  <span className="text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:text-violet-600">→</span>
                 </span>
-                <span className="mt-2 block text-xl font-bold">{s.name}</span>
-                <span className="mt-1 block text-sm text-violet-100/75">{s.tagline.split(/(?<=[.?]) /)[0]}</span>
+                <span className="mt-3 block text-xl font-bold text-gray-900">{s.name}</span>
+                <span className="mt-1.5 block text-[15px] text-gray-600 leading-snug">{s.tagline.split(/(?<=[.?]) /)[0]}</span>
+                <span className="mt-4 text-sm font-semibold text-violet-700 opacity-0 transition-opacity group-hover:opacity-100">Step through it</span>
               </a>
             ))}
           </div>

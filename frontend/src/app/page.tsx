@@ -98,7 +98,7 @@ const MORE_PROJECTS = [
   { title: 'NYC taxi graph analysis', note: 'Turns trip records into a network and ranks the busiest transit hubs', stack: 'Neo4j · Docker', url: 'https://github.com/Anshitaa/NYC-Taxi-Graph-ETL-Pipeline-Neo4j-Docker' },
 ];
 
-const CORE_SKILLS = ['Python', 'SQL', 'Machine Learning', 'Statistics & Causal Inference', 'LLMs, RAG & Agents', 'Data Engineering'];
+const CORE_SKILLS = ['Python and SQL', 'Machine learning', 'Statistics and causal inference', 'LLMs, RAG and AI agents', 'Data engineering', 'Responsible AI and MLOps'];
 
 const SKILL_GROUPS = [
   { area: 'Machine learning', icon: '◆', skills: ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'XGBoost', 'Isolation Forest', 'LSTM', 'BERT', 'Hugging Face', 'OpenCV', 'Computer vision', 'Deep learning'], where: 'TalentLens · CreditPulse · Escorts Kubota · JustDial' },
@@ -372,29 +372,46 @@ export default async function Home() {
 
       {/* ── Skills, by where they were used ── */}
       <section id="skills" className="bg-white border-y border-gray-200 scroll-mt-16">
-        <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
-          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Skills</h2>
-          <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
-          <div className="mt-8 flex flex-wrap gap-3">
-            {CORE_SKILLS.map(c => (
-              <span key={c} className="rounded-full bg-violet-700 px-5 py-2.5 text-lg font-bold text-white shadow-sm">{c}</span>
-            ))}
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {SKILL_GROUPS.map(g => (
-              <div key={g.area} className="group flex flex-col rounded-3xl border border-gray-200 bg-gray-50/60 p-6 hover:border-violet-300 hover:bg-white hover:shadow-lg transition-all">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-base font-bold text-violet-800" aria-hidden="true">{g.icon}</span>
-                  <h3 className="text-xl font-bold text-gray-900">{g.area}</h3>
+        <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
+          <div className="grid gap-14 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-20">
+            {/* Summary */}
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Skills</h2>
+              <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
+              <p className="mt-6 text-lg text-gray-600 leading-relaxed">
+                The tools I reach for, grouped by the kind of problem they solve. Every group is backed by a project
+                or role on this page.
+              </p>
+              <p className="mt-10 text-sm font-semibold uppercase tracking-[0.14em] text-gray-400">Core strengths</p>
+              <ol className="mt-4 border-t border-gray-200">
+                {CORE_SKILLS.map((c, i) => (
+                  <li key={c} className="flex items-baseline gap-4 border-b border-gray-200 py-3.5">
+                    <span className="font-mono text-sm text-violet-600">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-lg font-semibold text-gray-900">{c}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Full list */}
+            <dl className="border-t border-gray-900/80">
+              {SKILL_GROUPS.map(g => (
+                <div key={g.area} className="grid gap-3 border-b border-gray-200 py-7 sm:grid-cols-[240px_minmax(0,1fr)] sm:gap-10">
+                  <dt>
+                    <p className="text-xl font-bold text-gray-900">{g.area}</p>
+                    <p className="mt-1.5 text-sm text-gray-500 leading-snug">{g.where}</p>
+                  </dt>
+                  <dd className="text-[17px] leading-[1.9] text-gray-700">
+                    {g.skills.map((sk, i) => (
+                      <span key={sk}>
+                        <span className="whitespace-nowrap">{sk}</span>
+                        {i < g.skills.length - 1 && <span className="mx-2.5 text-violet-300" aria-hidden="true">/</span>}{' '}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {g.skills.map(sk => (
-                    <span key={sk} className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[15px] font-medium text-gray-800 group-hover:border-violet-200">{sk}</span>
-                  ))}
-                </div>
-                <p className="mt-auto pt-5 text-sm font-medium text-violet-700">Used in: {g.where}</p>
-              </div>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </section>
