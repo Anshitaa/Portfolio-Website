@@ -218,11 +218,25 @@ function SystemSection({ system }: { system: System }) {
     <div className="space-y-8">
       <div className="max-w-3xl">
         <p className="text-lg text-gray-800 leading-relaxed">{system.tagline}</p>
-        {system.repo && (
-          <a href={system.repo} target="_blank" rel="noopener noreferrer"
-            className="mt-2 inline-block text-sm font-medium text-purple-600 hover:text-purple-800">
-            View source on GitHub →
-          </a>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+          {system.liveSite && (
+            <a href={system.liveSite} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              Open the live dashboard
+            </a>
+          )}
+          {system.repo && (
+            <a href={system.repo} target="_blank" rel="noopener noreferrer"
+              className="text-sm font-medium text-purple-600 hover:text-purple-800">
+              View source on GitHub →
+            </a>
+          )}
+        </div>
+        {system.liveSite && (
+          <p className="mt-2 text-xs text-gray-500">
+            Read-only demo on synthetic data: React on Vercel, FastAPI on Render, PostgreSQL on Neon. The first load can take up to a minute while the free API wakes.
+          </p>
         )}
       </div>
 

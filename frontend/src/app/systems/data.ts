@@ -48,6 +48,7 @@ export interface System {
   tagline: string;
   repo?: string;
   liveDemo?: string;
+  liveSite?: string;
   promptingWouldBe: string;
   thisDoes: string;
   nodes: PipelineNode[];
@@ -117,6 +118,7 @@ export const SYSTEMS: System[] = [
     name: 'TalentLens',
     tagline: 'Workforce-risk platform where an agent, a model and an HR reviewer share one audited state.',
     repo: 'https://github.com/Anshitaa/TalentLens',
+    liveSite: 'https://talentlens-demo.vercel.app',
     promptingWouldBe: 'Paste an employee table into a chat window and ask "who is likely to quit?"',
     thisDoes:
       'Streams 2M+ HR events into a 4-schema warehouse, scores every employee with an explainable model, audits it for bias and drift, and lets a ReAct agent answer questions using live SQL and policy retrieval. Every human override is logged and feeds the next retrain.',
