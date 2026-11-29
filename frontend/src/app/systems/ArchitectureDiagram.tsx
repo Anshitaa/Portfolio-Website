@@ -129,7 +129,7 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
         const s = LAYER_STYLES[n.layer];
         const isSel = n.id === selected;
         const active = (running || tour) && cursor === i;
-        const done = cursor >= i && cursor >= 0;
+        const done = cursor >= 0 && (tour ? cursor > i : cursor >= i);
         return (
           <g
             key={n.id}

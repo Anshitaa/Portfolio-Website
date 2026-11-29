@@ -56,6 +56,15 @@ interface TourProps {
 
 function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: TourProps) {
   const [playing, setPlaying] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+
+  // Esc closes the system map
+  useEffect(() => {
+    if (!showMap) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowMap(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showMap]);
   const total = system.nodes.length;
   const node = system.nodes[step] ?? system.nodes[0];
   const style = LAYER_STYLES[node.layer];
@@ -69,122 +78,183 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
     return () => clearTimeout(t);
   }, [playing, step, last, setStep]);
 
-  useEffect(() => { setPlaying(false); }, [system.id]);
+  useEffect(() => { setPlaying(false); setShowMap(false); }, [system.id]);
 
   const next = () => { setPlaying(false); if (last) onNext(); else setStep(step + 1); };
   const prev = () => { setPlaying(false); if (step === 0) onPrev(); else setStep(step - 1); };
 
   return (
-    <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[minmax(0,1fr)_440px]">
-      {/* Diagram */}
-      <div className="min-w-0 rounded-3xl border border-gray-200 bg-white p-5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <p className="text-base font-semibold text-gray-800">
-            Follow one request through the system
-            <span className="font-normal text-gray-500"> · or click any box</span>
+    <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+      {/* Step track */}
+      <div className="border-b border-gray-100 bg-gray-50/70 px-5 sm:px-8 pt-6 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-base text-gray-600">
+            <span className="font-semibold text-gray-900">{total} steps</span> from input to result. Click any step, or press play.
           </p>
           <button
             onClick={() => { if (last) setStep(0); setPlaying(p => !p); }}
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-700 transition-colors"
             aria-pressed={playing}
           >
-            <span className={`h-2 w-2 rounded-full ${playing ? 'bg-emerald-400 animate-pulse' : 'bg-white'}`} />
-            {playing ? 'Pause' : last ? 'Play again' : 'Play the walkthrough'}
-          </button>
-        </div>
-
-        <div className="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
-          <ArchitectureDiagram
-            system={system}
-            selected={node.id}
-            cursor={step}
-            running={false}
-            tour
-            onSelect={id => { setPlaying(false); setStep(system.nodes.findIndex(n => n.id === id)); }}
-          />
-        </div>
-        <p className="mt-2 text-sm text-gray-500 sm:hidden">Scroll sideways to see the whole diagram →</p>
-
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-          {(Object.keys(LAYER_STYLES) as Layer[])
-            .filter(l => system.nodes.some(n => n.layer === l))
-            .map(l => (
-              <span key={l} className="inline-flex items-center gap-2 text-sm text-gray-600">
-                <span className={`h-2.5 w-2.5 rounded-full ${LAYER_STYLES[l].dot}`} />
-                {LAYER_STYLES[l].label}
-              </span>
-            ))}
-          <span className="inline-flex items-center gap-2 text-sm text-purple-600">
-            <span className="w-5 border-t-2 border-dashed border-purple-400" />
-            Feedback loop
-          </span>
-        </div>
-      </div>
-
-      {/* Step card: beside the diagram on wide screens, below it otherwise */}
-      <div className="min-w-0 rounded-3xl border border-purple-100 bg-white p-6 sm:p-8 2xl:sticky 2xl:top-24 2xl:self-start" aria-live="polite">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-sm font-bold text-purple-600">
-            Step {step + 1} of {total}
-          </span>
-          <span className={`inline-block rounded-full border px-3 py-0.5 text-sm font-medium ${style.chip}`}>
-            {style.label}
-          </span>
-        </div>
-
-        <div key={node.id} className="animate-[fadeIn_.35s_ease-out] motion-reduce:animate-none">
-          <h3 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900">{node.label}</h3>
-          <p className="mt-1 font-mono text-sm text-gray-500">{node.tech}</p>
-          <dl className="mt-6 space-y-5 text-[17px] leading-relaxed">
-            <div>
-              <dt className={`${LABEL} text-gray-500`}>What it does</dt>
-              <dd className="mt-1.5 text-gray-800">{node.what}</dd>
-            </div>
-            <div>
-              <dt className={`${LABEL} text-purple-600`}>Why I built it this way</dt>
-              <dd className="mt-1.5 text-gray-800">{node.why}</dd>
-            </div>
-            {node.tradeoff && (
-              <div>
-                <dt className={`${LABEL} text-amber-600`}>The tradeoff</dt>
-                <dd className="mt-1.5 text-gray-800">{node.tradeoff}</dd>
-              </div>
+            {playing ? (
+              <svg className="h-3.5 w-3.5" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="0.8" /><rect x="7" y="1.5" width="3" height="9" rx="0.8" /></svg>
+            ) : (
+              <svg className="h-3.5 w-3.5" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" /></svg>
             )}
-          </dl>
-          <p className="mt-6 rounded-xl bg-gray-950 px-4 py-3 font-mono text-sm text-gray-200">
-            <span className="text-purple-300">→ </span>{node.emits}
-          </p>
+            {playing ? 'Pause' : last ? 'Play again' : 'Play'}
+          </button>
         </div>
 
-        {/* Step controls */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-          <button
-            onClick={prev}
-            disabled={step === 0 && !prevName}
-            className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-purple-400 disabled:opacity-40"
-          >
-            ← {step === 0 && prevName ? prevName : 'Back'}
-          </button>
-          <button
-            onClick={next}
-            disabled={last && !nextName}
-            className="rounded-full bg-purple-600 px-5 py-2.5 text-base font-semibold text-white hover:bg-purple-700 disabled:opacity-40"
-          >
-            {last && nextName ? `Next project: ${nextName}` : 'Next step'} →
-          </button>
-        </div>
-        <div className="mt-5 flex items-center gap-1.5" aria-hidden="true">
-          {system.nodes.map((n, i) => (
-            <button
-              key={n.id}
-              tabIndex={-1}
-              onClick={() => { setPlaying(false); setStep(i); }}
-              className={`h-2 rounded-full transition-all ${i === step ? 'w-8 bg-purple-600' : i < step ? 'w-2.5 bg-purple-300' : 'w-2.5 bg-gray-300'}`}
-            />
-          ))}
-          <span className="ml-3 text-sm text-gray-500">Tip: the ← and → keys also work.</span>
-        </div>
+        <ol className="mt-6 flex overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Steps">
+          {system.nodes.map((n, i) => {
+            const hex = LAYER_STYLES[n.layer].hex;
+            const isCur = i === step;
+            const done = i < step;
+            return (
+              <li key={n.id} className="relative flex-1 min-w-[112px]">
+                {/* connector to the next step */}
+                {i < total - 1 && (
+                  <span className="absolute left-1/2 right-[-50%] top-[18px] h-[3px] rounded-full bg-gray-200" aria-hidden="true">
+                    <span className="block h-full rounded-full bg-purple-500 transition-all duration-500" style={{ width: done ? '100%' : '0%' }} />
+                  </span>
+                )}
+                <button
+                  onClick={() => { setPlaying(false); setStep(i); }}
+                  aria-current={isCur ? 'step' : undefined}
+                  className="group relative flex w-full flex-col items-center px-1 text-center"
+                >
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-full border-[3px] text-sm font-bold transition-all duration-300
+                      ${isCur ? 'scale-110 text-white shadow-lg' : done ? 'text-white' : 'bg-white text-gray-500 group-hover:text-gray-900'}`}
+                    style={{ borderColor: isCur || done ? hex : '#d1d5db', backgroundColor: isCur || done ? hex : undefined }}
+                  >
+                    {done ? '✓' : i + 1}
+                  </span>
+                  <span className={`mt-2.5 text-[14px] leading-tight transition-colors
+                    ${isCur ? 'font-bold text-gray-900' : 'font-medium text-gray-500 group-hover:text-gray-900'}`}>
+                    {n.label}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </div>
+
+      {/* Current step */}
+      <div key={node.id} className="grid gap-8 lg:gap-14 px-6 sm:px-10 py-9 lg:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] animate-[fadeIn_.35s_ease-out] motion-reduce:animate-none" aria-live="polite">
+        <div className="min-w-0">
+          <div className="flex items-baseline gap-4">
+            <span className="font-mono text-6xl font-bold leading-none" style={{ color: style.hex, opacity: 0.35 }}>
+              {String(step + 1).padStart(2, '0')}
+            </span>
+            <span className={`inline-block rounded-full border px-3 py-1 text-sm font-semibold ${style.chip}`}>{style.label}</span>
+          </div>
+          <h3 className="mt-4 text-4xl font-extrabold tracking-tight text-gray-900">{node.label}</h3>
+          <p className="mt-2 font-mono text-sm text-gray-500">{node.tech}</p>
+          <div className="mt-6 rounded-2xl bg-gray-950 px-5 py-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">What comes out</p>
+            <p className="mt-1.5 font-mono text-[15px] text-gray-100">{node.emits}</p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              onClick={prev}
+              disabled={step === 0 && !prevName}
+              className="rounded-full border border-gray-300 bg-white px-5 py-3 text-base font-semibold text-gray-800 hover:border-purple-400 disabled:opacity-40"
+            >
+              ← {step === 0 && prevName ? prevName : 'Back'}
+            </button>
+            <button
+              onClick={next}
+              disabled={last && !nextName}
+              className="rounded-full bg-purple-600 px-6 py-3 text-base font-semibold text-white hover:bg-purple-700 disabled:opacity-40"
+            >
+              {last && nextName ? `Next project: ${nextName}` : 'Next step'} →
+            </button>
+          </div>
+          <p className="mt-3 text-sm text-gray-500">The ← and → keys work too.</p>
+        </div>
+
+        <dl className="min-w-0 space-y-7 text-lg sm:text-xl leading-relaxed">
+          <div>
+            <dt className={`${LABEL} text-gray-500`}>What it does</dt>
+            <dd className="mt-2 text-gray-800">{node.what}</dd>
+          </div>
+          <div>
+            <dt className={`${LABEL} text-purple-600`}>Why I built it this way</dt>
+            <dd className="mt-2 text-gray-800">{node.why}</dd>
+          </div>
+          {node.tradeoff && (
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+              <dt className={`${LABEL} text-amber-700`}>The tradeoff</dt>
+              <dd className="mt-2 text-gray-800">{node.tradeoff}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+
+      {/* Full system map: opens full screen so the diagram has room */}
+      <div className="border-t border-gray-100 bg-gray-50/70 px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-base text-gray-600">
+          <span className="font-semibold text-gray-900">See the whole system at once.</span> The map shows how every step connects.
+        </p>
+        <button
+          onClick={() => setShowMap(true)}
+          className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-purple-400 hover:text-purple-700 transition-colors"
+        >
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+          </svg>
+          Open the system map
+        </button>
+      </div>
+
+      {showMap && (
+        <div role="dialog" aria-modal="true" aria-label={`${system.name} system map`}
+          className="fixed inset-0 z-50 flex flex-col bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 sm:px-10 py-4">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-purple-600">{system.name} · system map</p>
+              <p className="text-xl font-bold text-gray-900">Step {step + 1} of {total}: {node.label}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button onClick={prev} disabled={step === 0}
+                className="rounded-full border border-gray-300 bg-white px-4 py-2 text-base font-semibold text-gray-800 hover:border-purple-400 disabled:opacity-40">←</button>
+              <button onClick={() => { setPlaying(false); if (!last) setStep(step + 1); }} disabled={last}
+                className="rounded-full bg-purple-600 px-4 py-2 text-base font-semibold text-white hover:bg-purple-700 disabled:opacity-40">→</button>
+              <button onClick={() => setShowMap(false)}
+                className="ml-2 rounded-full bg-gray-900 px-5 py-2 text-base font-semibold text-white hover:bg-gray-700">Close (Esc)</button>
+            </div>
+          </div>
+          <div className="flex-1 overflow-auto px-4 sm:px-10 py-6">
+            <div className="mx-auto max-w-[1700px]">
+              <ArchitectureDiagram
+                system={system}
+                selected={node.id}
+                cursor={step}
+                running={false}
+                tour
+                onSelect={id => { setPlaying(false); setStep(system.nodes.findIndex(n => n.id === id)); }}
+              />
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                {(Object.keys(LAYER_STYLES) as Layer[])
+                  .filter(l => system.nodes.some(n => n.layer === l))
+                  .map(l => (
+                    <span key={l} className="inline-flex items-center gap-2 text-base text-gray-600">
+                      <span className={`h-3 w-3 rounded-full ${LAYER_STYLES[l].dot}`} />
+                      {LAYER_STYLES[l].label}
+                    </span>
+                  ))}
+                <span className="inline-flex items-center gap-2 text-base text-purple-600">
+                  <span className="w-6 border-t-2 border-dashed border-purple-400" />
+                  Feedback loop
+                </span>
+              </div>
+              <p className="mt-4 max-w-3xl text-lg text-gray-700 leading-relaxed">{node.what}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -262,7 +332,6 @@ function SystemSection(props: TourProps) {
   const parts = [
     { id: `${system.id}-walkthrough`, label: 'Walkthrough' },
     ...(system.liveDemo ? [{ id: `live-${system.id}`, label: 'Live demo' }] : []),
-    { id: `${system.id}-overview`, label: 'Why it matters' },
     { id: `${system.id}-screens`, label: 'Screenshots' },
     { id: `${system.id}-numbers`, label: 'By the numbers' },
     { id: `${system.id}-decisions`, label: 'Key decisions' },
@@ -272,9 +341,10 @@ function SystemSection(props: TourProps) {
   return (
     <div>
       {/* Project header */}
-      <div className="max-w-4xl">
+      <div className="max-w-5xl">
         <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">{system.name}</h2>
         <p className="mt-4 text-xl sm:text-2xl text-gray-700 leading-relaxed">{system.tagline}</p>
+        <p className="mt-4 text-lg text-gray-600 leading-relaxed">{system.thisDoes}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           {system.liveSite && (
             <a href={system.liveSite} target="_blank" rel="noopener noreferrer"
@@ -331,20 +401,6 @@ function SystemSection(props: TourProps) {
             <div className="mt-6"><LiveDemo key={`d-${system.id}`} api={system.liveDemo} /></div>
           </section>
         )}
-
-        <section aria-labelledby={`${system.id}-overview`}>
-          <SubHeading id={`${system.id}-overview`}>Why it is more than a chatbot</SubHeading>
-          <div className="mt-6 grid lg:grid-cols-2 gap-5">
-            <div className="rounded-3xl border border-dashed border-gray-300 bg-gray-50 p-7">
-              <p className={`${LABEL} text-gray-500`}>A chatbot would</p>
-              <p className="mt-3 text-xl text-gray-600 italic leading-relaxed">“{system.promptingWouldBe}”</p>
-            </div>
-            <div className="rounded-3xl border border-purple-200 bg-purple-50/60 p-7">
-              <p className={`${LABEL} text-purple-600`}>What I built instead</p>
-              <p className="mt-3 text-lg text-gray-800 leading-relaxed">{system.thisDoes}</p>
-            </div>
-          </div>
-        </section>
 
         <section aria-labelledby={`${system.id}-screens`}>
           <SubHeading id={`${system.id}-screens`}>From the real system</SubHeading>
@@ -538,22 +594,6 @@ export default function Showcase() {
                           <span className="block h-full rounded-full bg-purple-400 transition-all duration-500" style={{ width: `${pct}%` }} />
                         </span>
                       </button>
-                      {isActive && (
-                        <ol className="mt-2 mb-3 hidden lg:block border-l-2 border-gray-200 ml-6 space-y-0.5">
-                          {s.nodes.map((n, j) => (
-                            <li key={n.id}>
-                              <button
-                                onClick={() => setStep(j)}
-                                aria-current={j === step ? 'step' : undefined}
-                                className={`-ml-0.5 block w-full border-l-2 py-1.5 pl-4 text-left text-[15px] transition-colors
-                                  ${j === step ? 'border-purple-600 font-semibold text-purple-700' : 'border-transparent text-gray-600 hover:text-gray-900'}`}
-                              >
-                                {n.label}
-                              </button>
-                            </li>
-                          ))}
-                        </ol>
-                      )}
                     </li>
                   );
                 })}
