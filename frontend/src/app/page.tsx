@@ -247,8 +247,8 @@ export default async function Home() {
       <section id="work" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-purple-600">Selected work</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">Three systems, built end to end</h2>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Projects</h2>
+            <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
           </div>
           <Link href="/systems" className="text-sm font-semibold text-purple-600 hover:text-purple-800">
             Architecture walkthroughs →
@@ -358,10 +358,10 @@ export default async function Home() {
       </section>
 
       {/* ── Skills, by where they were used ── */}
-      <section className="bg-white border-y border-gray-200">
+      <section id="skills" className="bg-white border-y border-gray-200 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-          <p className="text-sm font-medium text-purple-600">Toolkit</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">What I use, and where it shipped</h2>
+          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Skills</h2>
+          <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
           <div className="mt-10 divide-y divide-gray-200 border-y border-gray-200">
             {SKILL_GROUPS.map(g => (
               <div key={g.area} className="grid md:grid-cols-[220px_1fr_auto] gap-2 md:gap-8 py-5">
@@ -376,8 +376,8 @@ export default async function Home() {
 
       {/* ── Experience ── */}
       <section id="experience" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-16">
-        <p className="text-sm font-medium text-purple-600">Experience</p>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight">Where I&apos;ve worked</h2>
+        <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Work Experience</h2>
+        <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
         <div className="mt-10 space-y-4">
           {EXPERIENCE.map(e => (
             <div key={e.org} className="grid md:grid-cols-[240px_1fr] gap-3 md:gap-10 rounded-2xl border border-gray-200 bg-white p-6">
@@ -402,8 +402,8 @@ export default async function Home() {
       {/* ── Research ── */}
       <section id="research" className="bg-white border-y border-gray-200 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-          <p className="text-sm font-medium text-purple-600">Research</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">Papers</h2>
+          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Research Papers</h2>
+          <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
           <ul className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
             {publications?.map((pub: Publication) => {
               const link = getPublicationLink(pub);
@@ -429,8 +429,8 @@ export default async function Home() {
       <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 scroll-mt-16">
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start">
           <div>
-            <p className="text-sm font-medium text-purple-600">Contact</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight">Building something like this?</h2>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Contact</h2>
+            <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
             <p className="mt-4 text-gray-600 leading-relaxed max-w-md">
               I&apos;m looking for AI engineering, ML and data roles, especially in health. Happy to walk through
               any of these systems live.

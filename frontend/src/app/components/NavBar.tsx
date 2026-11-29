@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const navLinks = [
-  { href: '#work', label: 'Work' },
+  { href: '#work', label: 'Projects' },
   { href: '/systems', label: 'AI Systems' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#research', label: 'Research' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Work Experience' },
+  { href: '#research', label: 'Research Papers' },
   { href: '#contact', label: 'Contact' },
 ];
 
