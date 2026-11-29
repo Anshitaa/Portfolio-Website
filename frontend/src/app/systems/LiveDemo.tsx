@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Sample = {
   amount: number;
@@ -38,24 +38,48 @@ export default function LiveDemo({ api }: { api: string }) {
   const [sample, setSample] = useState<Sample | null>(null);
   const [score, setScore] = useState<Score | null>(null);
 
-  // Free hosting sleeps when idle, so ping /health on mount to start waking it.
-  useEffect(() => {
-    let cancelled = false;
-    const wake = async () => {
-      for (let i = 0; i < 12 && !cancelled; i++) {
-        try {
-          const r = await fetch(`${api}/health`, { cache: 'no-store' });
-          if (r.ok) { if (!cancelled) setStatus('ready'); return; }
-        } catch { /* still waking */ }
-        await new Promise(res => setTimeout(res, 5000));
-      }
-      if (!cancelled) setStatus('error');
-    };
-    wake();
-    return () => { cancelled = true; };
+  const [waitedS, setWaitedS] = useState(0);
+  const wakeRef = useRef<Promise<boolean> | null>(null);
+
+  // Free hosting sleeps when idle. Poll /health (each attempt capped at 10 s) for up to two minutes.
+  const wake = useCallback(() => {
+    if (!wakeRef.current) {
+      wakeRef.current = (async () => {
+        const t0 = Date.now();
+        while (Date.now() - t0 < 120_000) {
+          try {
+            const r = await fetch(`${api}/health`, { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
+            if (r.ok) return true;
+          } catch { /* still waking */ }
+          await new Promise(res => setTimeout(res, 3000));
+        }
+        return false;
+      })().finally(() => { wakeRef.current = null; });
+    }
+    return wakeRef.current;
   }, [api]);
 
+  useEffect(() => {
+    let cancelled = false;
+    wake().then(ok => { if (!cancelled) setStatus(s => (s === 'waking' ? (ok ? 'ready' : 'error') : s)); });
+    return () => { cancelled = true; };
+  }, [wake]);
+
+  // Visible seconds counter while waking, so the wait never looks frozen.
+  useEffect(() => {
+    if (status !== 'waking') return;
+    setWaitedS(0);
+    const id = setInterval(() => setWaitedS(w => w + 1), 1000);
+    return () => clearInterval(id);
+  }, [status]);
+
+  const busyRef = useRef(false);
+
   const run = useCallback(async () => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setStatus('waking');
+    if (!(await wake())) { setStatus('error'); busyRef.current = false; return; }
     setStatus('scoring');
     try {
       const s: Sample = await fetch(`${api}/sample`, { cache: 'no-store' }).then(r => r.json());
@@ -70,7 +94,8 @@ export default function LiveDemo({ api }: { api: string }) {
     } catch {
       setStatus('error');
     }
-  }, [api]);
+    busyRef.current = false;
+  }, [api, wake]);
 
   const maxShap = score ? Math.max(...score.top_features.map(f => Math.abs(f.shap_value)), 0.01) : 1;
 
@@ -88,21 +113,21 @@ export default function LiveDemo({ api }: { api: string }) {
         </div>
         <button
           onClick={run}
-          disabled={status === 'waking' || status === 'scoring'}
+          disabled={status === 'scoring'}
           className="rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:bg-gray-300">
-          {status === 'scoring' ? 'Scoring…' : score ? 'Score another' : 'Score a transaction'}
+          {status === 'scoring' ? 'Scoring…' : status === 'error' ? 'Try again' : score ? 'Score another' : 'Score a transaction'}
         </button>
       </div>
 
       <div className="px-5 py-5">
         {status === 'waking' && (
           <p className="text-sm text-gray-600">
-            Waking the service. It runs on free hosting that sleeps when idle, so the first request can take up to a minute.
+            Waking the service ({waitedS}s). It runs on free hosting that sleeps when idle, so the first request can take up to a minute. You can click the button now and it will score as soon as the service is up.
           </p>
         )}
         {status === 'error' && (
           <p className="text-sm text-gray-600">
-            The service did not respond. Try again in a moment, or run it locally from the repo.
+            The service is taking longer than usual to wake. Click Try again, or run it locally from the repo.
           </p>
         )}
         {status !== 'waking' && status !== 'error' && !score && (
