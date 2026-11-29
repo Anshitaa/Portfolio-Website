@@ -47,6 +47,7 @@ export interface System {
   name: string;
   tagline: string;
   repo?: string;
+  liveDemo?: string;
   promptingWouldBe: string;
   thisDoes: string;
   nodes: PipelineNode[];
@@ -317,6 +318,7 @@ export const SYSTEMS: System[] = [
     name: 'CreditPulse',
     tagline: 'Real-time fraud and credit-risk scoring where every decision carries an explanation, a counterfactual and a fairness check.',
     repo: 'https://github.com/Anshitaa/CreditPulse',
+    liveDemo: 'https://creditpulse-demo.onrender.com',
     promptingWouldBe: 'Ask an LLM whether a transaction "looks fraudulent".',
     thisDoes:
       'Scores streaming transactions with pre-computed features, routes them into FRAUD / REVIEW / CLEAR bands, generates the counterfactual a regulator would ask for, and gives analysts an agent that can only answer with tools and cited regulation.',

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { BUILD_LOOP, LAYER_STYLES, PRIMITIVES, SYSTEMS, type GalleryImage, type Layer, type System } from './data';
 import ArchitectureDiagram from './ArchitectureDiagram';
+import LiveDemo from './LiveDemo';
 
 const STEP_MS = 900;
 
@@ -236,6 +237,8 @@ function SystemSection({ system }: { system: System }) {
           <p className="mt-2 text-gray-800 leading-relaxed">{system.thisDoes}</p>
         </div>
       </div>
+
+      {system.liveDemo && <LiveDemo key={`d-${system.id}`} api={system.liveDemo} />}
 
       <Pipeline key={system.id} system={system} />
 
