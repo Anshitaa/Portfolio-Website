@@ -165,12 +165,12 @@ export default async function Home() {
           <div>
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight">
               Hi, I&apos;m{' '}
-              <span className="bg-gradient-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-violet-700 to-indigo-600 bg-clip-text text-transparent">
                 Anshita Bhardwaj
               </span>
             </h1>
             <div className="mt-4 text-xl sm:text-2xl min-h-[2.5rem] flex items-center">
-              <TypingAnimation texts={HERO_ROLES} className="text-purple-600 font-semibold" />
+              <TypingAnimation texts={HERO_ROLES} className="text-violet-700 font-semibold" />
             </div>
             <p className="mt-6 max-w-2xl text-xl text-gray-600 leading-relaxed">
               I build AI systems that people can trust. They look things up instead of guessing, check their own
@@ -180,7 +180,7 @@ export default async function Home() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 text-base text-gray-500">
-              <a href={`mailto:${email}`} className="flex items-center gap-1.5 hover:text-purple-600">
+              <a href={`mailto:${email}`} className="flex items-center gap-1.5 hover:text-violet-700">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -210,14 +210,14 @@ export default async function Home() {
                 LinkedIn
               </a>
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-purple-200 text-purple-600 hover:bg-purple-50 text-base font-semibold rounded-xl transition-colors">
+                className="inline-flex items-center gap-2 px-5 py-3 border border-violet-200 text-violet-700 hover:bg-violet-50 text-base font-semibold rounded-xl transition-colors">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
                 Resume
               </a>
               <Link href="/systems"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-purple-600 hover:bg-purple-700 text-white text-base font-semibold rounded-xl transition-colors">
+                className="inline-flex items-center gap-2 px-5 py-3 bg-violet-700 hover:bg-violet-800 text-white text-base font-semibold rounded-xl transition-colors">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h6v6H4zM14 12h6v6h-6zM10 9h2a2 2 0 012 2v4" />
                 </svg>
@@ -229,7 +229,7 @@ export default async function Home() {
           {personalInfo?.image && (
             <div className="flex justify-center lg:justify-end">
               <div className="relative w-[280px] sm:w-[360px] lg:w-[420px]">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-300/40 to-violet-300/40 rounded-2xl rotate-6 scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-br from-violet-300/40 to-violet-300/40 rounded-2xl rotate-6 scale-105" />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl hover:-translate-y-2 transition-transform duration-300">
                   <Image
                     src={personalInfo.image}
@@ -252,9 +252,9 @@ export default async function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Projects</h2>
-            <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
+            <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
           </div>
-          <Link href="/systems" className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-3 text-base font-semibold text-white hover:bg-purple-700 transition-colors">
+          <Link href="/systems" className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-3 text-base font-semibold text-white hover:bg-violet-800 transition-colors">
             Step through each project →
           </Link>
         </div>
@@ -274,8 +274,8 @@ export default async function Home() {
                 <p className="text-sm font-semibold uppercase tracking-wider text-gray-400">{p.kind}</p>
                 <h3 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">{p.name}</h3>
                 <p className="mt-4 text-lg text-gray-700 leading-relaxed">{p.summary}</p>
-                <div className="mt-6 border-l-4 border-purple-300 pl-5">
-                  <p className="text-sm font-semibold uppercase tracking-wider text-purple-600">The hard call</p>
+                <div className="mt-6 border-l-4 border-violet-300 pl-5">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-violet-700">The hard call</p>
                   <p className="mt-1.5 text-base text-gray-800 leading-relaxed">{p.decision}</p>
                 </div>
                 <dl className="mt-7 grid grid-cols-3 gap-4">
@@ -289,11 +289,11 @@ export default async function Home() {
                 </dl>
                 <div className="mt-auto pt-8 flex flex-wrap items-center gap-3">
                   <a href={p.live} {...(p.live.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-base font-semibold text-white hover:bg-purple-700 transition-colors">
+                    className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-base font-semibold text-white hover:bg-violet-800 transition-colors">
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
                     Try the live demo
                   </a>
-                  <Link href={`/systems#${p.id}`} className="rounded-full border border-gray-300 px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-purple-400">
+                  <Link href={`/systems#${p.id}`} className="rounded-full border border-gray-300 px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-violet-500">
                     How it works
                   </Link>
                   <a href={p.repo} target="_blank" rel="noopener noreferrer" className="px-2 text-base font-semibold text-gray-600 hover:text-gray-900">Code ↗</a>
@@ -312,8 +312,8 @@ export default async function Home() {
                 US counties from 2007 to 2024. Nationally there is no effect. Broken down, winter storms lower births
                 and low-income counties are hit hardest. The map shows where.
               </p>
-              <div className="mt-6 border-l-4 border-purple-300 pl-5">
-                <p className="text-sm font-semibold uppercase tracking-wider text-purple-600">The hard call</p>
+              <div className="mt-6 border-l-4 border-violet-300 pl-5">
+                <p className="text-sm font-semibold uppercase tracking-wider text-violet-700">The hard call</p>
                 <p className="mt-1.5 text-base text-gray-800 leading-relaxed">
                   Halfway through, I found my birth-rate measure was picking up people moving away after disasters,
                   not changes in births. I rebuilt it and re-ran everything; 30.4% of the estimates changed direction.
@@ -329,7 +329,7 @@ export default async function Home() {
                 ))}
               </dl>
               <div className="mt-auto pt-8">
-                <Link href="/systems#thesis" className="inline-flex rounded-full border border-gray-300 px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-purple-400">
+                <Link href="/systems#thesis" className="inline-flex rounded-full border border-gray-300 px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-violet-500">
                   How the study works
                 </Link>
               </div>
@@ -355,7 +355,7 @@ export default async function Home() {
                 <a href={p.url} target="_blank" rel="noopener noreferrer"
                   className="group flex items-start justify-between gap-4 py-4">
                   <span>
-                    <span className="block text-lg font-semibold text-gray-900 group-hover:text-purple-600">{p.title} ↗</span>
+                    <span className="block text-lg font-semibold text-gray-900 group-hover:text-violet-700">{p.title} ↗</span>
                     <span className="block text-base text-gray-600">{p.note}</span>
                   </span>
                   <span className="shrink-0 pt-1 text-sm text-gray-400">{p.stack}</span>
@@ -364,7 +364,7 @@ export default async function Home() {
             ))}
           </ul>
           <a href="https://github.com/Anshitaa?tab=repositories" target="_blank" rel="noopener noreferrer"
-            className="mt-6 inline-block text-base font-semibold text-gray-700 hover:text-purple-600">
+            className="mt-6 inline-block text-base font-semibold text-gray-700 hover:text-violet-700">
             All repositories on GitHub →
           </a>
         </div>
@@ -374,13 +374,13 @@ export default async function Home() {
       <section id="skills" className="bg-white border-y border-gray-200 scroll-mt-16">
         <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Skills</h2>
-          <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
+          <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
           <div className="mt-10 divide-y divide-gray-200 border-y border-gray-200">
             {SKILL_GROUPS.map(g => (
               <div key={g.area} className="grid md:grid-cols-[300px_1fr_auto] gap-2 md:gap-10 py-6">
                 <p className="text-lg font-bold">{g.area}</p>
                 <p className="text-lg text-gray-700 leading-relaxed">{g.skills}</p>
-                <p className="text-base text-purple-700 md:text-right md:whitespace-nowrap">{g.where}</p>
+                <p className="text-base text-violet-800 md:text-right md:whitespace-nowrap">{g.where}</p>
               </div>
             ))}
           </div>
@@ -390,19 +390,19 @@ export default async function Home() {
       {/* ── Experience ── */}
       <section id="experience" className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 py-16 sm:py-20 scroll-mt-16">
         <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Work Experience</h2>
-        <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
+        <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
         <div className="mt-10 space-y-4">
           {EXPERIENCE.map(e => (
             <div key={e.org} className="grid md:grid-cols-[320px_1fr] gap-4 md:gap-12 rounded-3xl border border-gray-200 bg-white p-7 sm:p-9">
               <div>
                 <p className="text-xl font-bold">{e.role}</p>
-                <p className="mt-0.5 text-lg font-semibold text-purple-700">{e.org}</p>
+                <p className="mt-0.5 text-lg font-semibold text-violet-800">{e.org}</p>
                 <p className="mt-1.5 text-base text-gray-500">{e.dates} · {e.place}</p>
               </div>
               <ul className="space-y-2">
                 {e.points.map(pt => (
                   <li key={pt} className="flex gap-3 text-lg text-gray-700 leading-relaxed">
-                    <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-purple-400" />
+                    <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-violet-500" />
                     {pt}
                   </li>
                 ))}
@@ -416,7 +416,7 @@ export default async function Home() {
       <section id="research" className="bg-white border-y border-gray-200 scroll-mt-16">
         <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Research Papers</h2>
-          <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
+          <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
           <ul className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
             {publications?.map((pub: Publication) => {
               const link = getPublicationLink(pub);
@@ -429,7 +429,7 @@ export default async function Home() {
                   </span>
                   {link ? (
                     <a href={link} target="_blank" rel="noopener noreferrer"
-                      className="inline-flex rounded-full border border-purple-200 px-4 py-1.5 text-base font-semibold text-purple-600 hover:bg-purple-50">Read ↗</a>
+                      className="inline-flex rounded-full border border-violet-200 px-4 py-1.5 text-base font-semibold text-violet-700 hover:bg-violet-50">Read ↗</a>
                   ) : <span />}
                 </li>
               );
@@ -443,18 +443,18 @@ export default async function Home() {
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start">
           <div>
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">Contact</h2>
-            <div className="mt-4 h-1.5 w-14 rounded-full bg-purple-600" />
+            <div className="mt-4 h-1.5 w-14 rounded-full bg-violet-700" />
             <p className="mt-6 text-xl text-gray-700 leading-relaxed max-w-lg">
               I&apos;m looking for AI engineering, machine learning and data roles, especially in health. I&apos;m happy
               to walk you through any of these projects live.
             </p>
             <div className="mt-7 space-y-2 text-lg">
-              <a href={`mailto:${email}`} className="block font-semibold text-gray-900 hover:text-purple-600">{email}</a>
+              <a href={`mailto:${email}`} className="block font-semibold text-gray-900 hover:text-violet-700">{email}</a>
               <p className="text-gray-500">New York, NY</p>
               <div className="flex gap-4 pt-2">
-                <a href={github} target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 hover:text-purple-600">GitHub</a>
-                <a href={linkedin} target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 hover:text-purple-600">LinkedIn</a>
-                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 hover:text-purple-600">Resume</a>
+                <a href={github} target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 hover:text-violet-700">GitHub</a>
+                <a href={linkedin} target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 hover:text-violet-700">LinkedIn</a>
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="font-medium text-gray-600 hover:text-violet-700">Resume</a>
               </div>
             </div>
           </div>

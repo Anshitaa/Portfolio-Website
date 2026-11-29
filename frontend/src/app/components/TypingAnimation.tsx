@@ -55,7 +55,7 @@ export default function TypingAnimation({
   return (
     <span className={className}>
       {displayText}
-      <span className="inline-block w-0.5 h-[1em] bg-purple-500 ml-0.5 align-middle animate-pulse" />
+      <span className="inline-block w-0.5 h-[1em] bg-violet-600 ml-0.5 align-middle animate-pulse" />
     </span>
   );
 }

@@ -64,7 +64,7 @@ export interface System {
 
 export const LAYER_STYLES: Record<Layer, { label: string; hex: string; dot: string; ring: string; chip: string }> = {
   data:  { hex: '#0ea5e9', label: 'Data',          dot: 'bg-sky-500',     ring: 'ring-sky-300',     chip: 'bg-sky-50 text-sky-700 border-sky-200' },
-  model: { hex: '#a855f7', label: 'Model',         dot: 'bg-purple-500',  ring: 'ring-purple-300',  chip: 'bg-purple-50 text-purple-700 border-purple-200' },
+  model: { hex: '#a855f7', label: 'Model',         dot: 'bg-violet-600',  ring: 'ring-violet-300',  chip: 'bg-violet-50 text-violet-800 border-violet-200' },
   agent: { hex: '#6366f1', label: 'Agent / LLM',   dot: 'bg-indigo-500',  ring: 'ring-indigo-300',  chip: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
   eval:  { hex: '#f59e0b', label: 'Eval / Guard',  dot: 'bg-amber-500',   ring: 'ring-amber-300',   chip: 'bg-amber-50 text-amber-800 border-amber-200' },
   human: { hex: '#10b981', label: 'Human gate',    dot: 'bg-emerald-500', ring: 'ring-emerald-300', chip: 'bg-emerald-50 text-emerald-700 border-emerald-200' },

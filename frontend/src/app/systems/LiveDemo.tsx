@@ -100,10 +100,10 @@ export default function LiveDemo({ api }: { api: string }) {
   const maxShap = score ? Math.max(...score.top_features.map(f => Math.abs(f.shap_value)), 0.01) : 1;
 
   return (
-    <div className="rounded-3xl border border-purple-200 bg-white overflow-hidden">
+    <div className="rounded-3xl border border-violet-200 bg-white overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
         <div>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-600">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-violet-700">
             <span className={`h-2 w-2 rounded-full ${status === 'waking' ? 'bg-amber-400 animate-pulse' : status === 'error' ? 'bg-rose-500' : 'bg-emerald-500'}`} />
             Live demo
           </p>
@@ -114,7 +114,7 @@ export default function LiveDemo({ api }: { api: string }) {
         <button
           onClick={run}
           disabled={status === 'scoring'}
-          className="rounded-full bg-gray-900 px-6 py-3 text-base font-semibold text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:bg-gray-300">
+          className="rounded-full bg-gray-900 px-6 py-3 text-base font-semibold text-white hover:bg-violet-800 disabled:cursor-not-allowed disabled:bg-gray-300">
           {status === 'scoring' ? 'Scoring…' : status === 'error' ? 'Try again' : score ? 'Score another' : 'Score a payment'}
         </button>
       </div>
@@ -197,7 +197,7 @@ export default function LiveDemo({ api }: { api: string }) {
 
       <p className="border-t border-gray-100 bg-gray-50 px-5 py-2.5 text-xs text-gray-500">
         The trained model runs as a FastAPI service in Docker, hosted on Render.{' '}
-        <a href={`${api}/docs`} target="_blank" rel="noopener noreferrer" className="font-medium text-purple-600 hover:text-purple-800">
+        <a href={`${api}/docs`} target="_blank" rel="noopener noreferrer" className="font-medium text-violet-700 hover:text-violet-900">
           API docs →
         </a>
       </p>

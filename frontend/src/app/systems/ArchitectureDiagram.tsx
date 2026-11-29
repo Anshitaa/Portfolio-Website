@@ -53,7 +53,7 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
           <path d="M0,0 L10,5 L0,10 z" fill="#64748b" />
         </marker>
         <marker id={`arrow-on-${system.id}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed" />
+          <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9" />
         </marker>
       </defs>
 
@@ -99,7 +99,7 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
             <path
               d={d}
               fill="none"
-              stroke={lit ? '#7c3aed' : '#94a3b8'}
+              stroke={lit ? '#6d28d9' : '#94a3b8'}
               strokeWidth={lit ? 2 : 1.5}
               strokeDasharray={e.dashed ? '5 5' : undefined}
               markerEnd={`url(#${lit ? 'arrow-on' : 'arrow'}-${system.id})`}
@@ -179,10 +179,10 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
             aria-hidden="true"
             pointerEvents="none"
           >
-            <circle r={13} fill="#7c3aed" opacity={0.18}>
+            <circle r={13} fill="#6d28d9" opacity={0.18}>
               <animate attributeName="r" values="9;16;9" dur="1.4s" repeatCount="indefinite" />
             </circle>
-            <circle r={6.5} fill="#7c3aed" stroke="#ffffff" strokeWidth={2} />
+            <circle r={6.5} fill="#6d28d9" stroke="#ffffff" strokeWidth={2} />
           </g>
         );
       })()}

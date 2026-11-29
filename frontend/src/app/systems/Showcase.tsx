@@ -10,7 +10,7 @@ import LiveDemo from './LiveDemo';
 // Page-wide container: uses the full laptop width with comfortable side margins
 const WRAP = 'mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12';
 
-const EYEBROW = 'text-sm font-semibold uppercase tracking-wider text-purple-600';
+const EYEBROW = 'text-sm font-semibold uppercase tracking-wider text-violet-700';
 const H2 = 'mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900';
 const LABEL = 'text-sm font-semibold uppercase tracking-wider';
 
@@ -93,7 +93,7 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
           </p>
           <button
             onClick={() => { if (last) setStep(0); setPlaying(p => !p); }}
-            className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-purple-700 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-800 transition-colors"
             aria-pressed={playing}
           >
             {playing ? (
@@ -115,7 +115,7 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
                 {/* connector to the next step */}
                 {i < total - 1 && (
                   <span className="absolute left-1/2 right-[-50%] top-[18px] h-[3px] rounded-full bg-gray-200" aria-hidden="true">
-                    <span className="block h-full rounded-full bg-purple-500 transition-all duration-500" style={{ width: done ? '100%' : '0%' }} />
+                    <span className="block h-full rounded-full bg-violet-600 transition-all duration-500" style={{ width: done ? '100%' : '0%' }} />
                   </span>
                 )}
                 <button
@@ -160,14 +160,14 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
             <button
               onClick={prev}
               disabled={step === 0 && !prevName}
-              className="rounded-full border border-gray-300 bg-white px-5 py-3 text-base font-semibold text-gray-800 hover:border-purple-400 disabled:opacity-40"
+              className="rounded-full border border-gray-300 bg-white px-5 py-3 text-base font-semibold text-gray-800 hover:border-violet-500 disabled:opacity-40"
             >
               ← {step === 0 && prevName ? prevName : 'Back'}
             </button>
             <button
               onClick={next}
               disabled={last && !nextName}
-              className="rounded-full bg-purple-600 px-6 py-3 text-base font-semibold text-white hover:bg-purple-700 disabled:opacity-40"
+              className="rounded-full bg-violet-700 px-6 py-3 text-base font-semibold text-white hover:bg-violet-800 disabled:opacity-40"
             >
               {last && nextName ? `Next project: ${nextName}` : 'Next step'} →
             </button>
@@ -181,7 +181,7 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
             <dd className="mt-2 text-gray-800">{node.what}</dd>
           </div>
           <div>
-            <dt className={`${LABEL} text-purple-600`}>Why I built it this way</dt>
+            <dt className={`${LABEL} text-violet-700`}>Why I built it this way</dt>
             <dd className="mt-2 text-gray-800">{node.why}</dd>
           </div>
           {node.tradeoff && (
@@ -200,7 +200,7 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
         </p>
         <button
           onClick={() => setShowMap(true)}
-          className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-purple-400 hover:text-purple-700 transition-colors"
+          className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-violet-500 hover:text-violet-800 transition-colors"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
@@ -214,14 +214,14 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
           className="fixed inset-0 z-50 flex flex-col bg-white">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 sm:px-10 py-4">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-purple-600">{system.name} · system map</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-violet-700">{system.name} · system map</p>
               <p className="text-xl font-bold text-gray-900">Step {step + 1} of {total}: {node.label}</p>
             </div>
             <div className="flex items-center gap-2">
               <button onClick={prev} disabled={step === 0}
-                className="rounded-full border border-gray-300 bg-white px-4 py-2 text-base font-semibold text-gray-800 hover:border-purple-400 disabled:opacity-40">←</button>
+                className="rounded-full border border-gray-300 bg-white px-4 py-2 text-base font-semibold text-gray-800 hover:border-violet-500 disabled:opacity-40">←</button>
               <button onClick={() => { setPlaying(false); if (!last) setStep(step + 1); }} disabled={last}
-                className="rounded-full bg-purple-600 px-4 py-2 text-base font-semibold text-white hover:bg-purple-700 disabled:opacity-40">→</button>
+                className="rounded-full bg-violet-700 px-4 py-2 text-base font-semibold text-white hover:bg-violet-800 disabled:opacity-40">→</button>
               <button onClick={() => setShowMap(false)}
                 className="ml-2 rounded-full bg-gray-900 px-5 py-2 text-base font-semibold text-white hover:bg-gray-700">Close (Esc)</button>
             </div>
@@ -245,8 +245,8 @@ function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: Tou
                       {LAYER_STYLES[l].label}
                     </span>
                   ))}
-                <span className="inline-flex items-center gap-2 text-base text-purple-600">
-                  <span className="w-6 border-t-2 border-dashed border-purple-400" />
+                <span className="inline-flex items-center gap-2 text-base text-violet-700">
+                  <span className="w-6 border-t-2 border-dashed border-violet-500" />
                   Feedback loop
                 </span>
               </div>
@@ -288,7 +288,7 @@ function Gallery({ system }: { system: System }) {
             <figure key={img.src} className={wide ? 'sm:col-span-2 xl:col-span-3' : ''}>
               <button
                 onClick={() => setOpen(img)}
-                className="block w-full overflow-hidden rounded-2xl border border-gray-200 bg-white hover:border-purple-300 hover:shadow-lg transition-all"
+                className="block w-full overflow-hidden rounded-2xl border border-gray-200 bg-white hover:border-violet-300 hover:shadow-lg transition-all"
               >
                 <Image src={img.src} alt={img.caption} width={img.w} height={img.h}
                   className="w-full h-auto" sizes={wide ? '(min-width: 1024px) 1400px, 100vw' : '(min-width: 1024px) 480px, 100vw'} />
@@ -348,21 +348,21 @@ function SystemSection(props: TourProps) {
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           {system.liveSite && (
             <a href={system.liveSite} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-gray-900 px-6 py-3 text-base font-semibold text-white hover:bg-purple-700 transition-colors">
+              className="inline-flex items-center gap-2.5 rounded-full bg-gray-900 px-6 py-3 text-base font-semibold text-white hover:bg-violet-800 transition-colors">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               {system.liveLabel ?? 'Open the live demo'} ↗
             </a>
           )}
           {system.liveDemo && !system.liveSite && (
             <a href={`#live-${system.id}`} onClick={jumpTo(`live-${system.id}`)}
-              className="inline-flex items-center gap-2.5 rounded-full bg-gray-900 px-6 py-3 text-base font-semibold text-white hover:bg-purple-700 transition-colors">
+              className="inline-flex items-center gap-2.5 rounded-full bg-gray-900 px-6 py-3 text-base font-semibold text-white hover:bg-violet-800 transition-colors">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               Try the live demo ↓
             </a>
           )}
           {system.repo && (
             <a href={system.repo} target="_blank" rel="noopener noreferrer"
-              className="text-base font-semibold text-purple-600 hover:text-purple-800">
+              className="text-base font-semibold text-violet-700 hover:text-violet-900">
               View the code on GitHub ↗
             </a>
           )}
@@ -381,7 +381,7 @@ function SystemSection(props: TourProps) {
               <a href={`#${p.id}`} onClick={jumpTo(p.id)}
                 aria-current={current === p.id ? 'location' : undefined}
                 className={`block rounded-full px-4 py-2 text-[15px] font-semibold transition-colors
-                  ${current === p.id ? 'bg-purple-600 text-white' : 'text-gray-700 hover:bg-white hover:text-gray-900'}`}>
+                  ${current === p.id ? 'bg-violet-700 text-white' : 'text-gray-700 hover:bg-white hover:text-gray-900'}`}>
                 {p.label}
               </a>
             </li>
@@ -426,7 +426,7 @@ function SystemSection(props: TourProps) {
             <ul className="rounded-3xl border border-gray-200 bg-white divide-y divide-gray-100">
               {system.decisions.map(d => (
                 <li key={d.id} className="px-6 py-5 flex gap-5">
-                  <span className="font-mono text-sm font-bold text-purple-600 w-12 shrink-0 pt-1">{d.id}</span>
+                  <span className="font-mono text-sm font-bold text-violet-700 w-12 shrink-0 pt-1">{d.id}</span>
                   <div>
                     <p className="text-lg font-semibold text-gray-900">{d.decision}</p>
                     <p className="mt-1 text-base text-gray-600 leading-relaxed">{d.rationale}</p>
@@ -518,20 +518,20 @@ export default function Showcase() {
       {/* Top bar */}
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/90 backdrop-blur-md">
         <div className={`${WRAP} py-3 flex items-center justify-between gap-4`}>
-          <Link href="/" className="text-base font-bold tracking-tight hover:text-purple-600">
-            Anshita <span className="text-purple-600">Bhardwaj</span>
+          <Link href="/" className="text-base font-bold tracking-tight hover:text-violet-700">
+            Anshita <span className="text-violet-700">Bhardwaj</span>
           </Link>
           <nav className="flex items-center gap-1 sm:gap-2 text-[15px]">
             <Link href="/" className="hidden md:inline rounded-full px-4 py-2 font-semibold text-gray-700 hover:bg-gray-100">← Home</Link>
             {PAGE_SECTIONS.map(s => (
               <a key={s.id} href={`#${s.id}`} onClick={jumpTo(s.id)}
                 className={`hidden sm:inline rounded-full px-4 py-2 font-semibold transition-colors
-                  ${pageSection === s.id ? 'bg-purple-50 text-purple-700' : 'text-gray-700 hover:bg-gray-100'}`}>
+                  ${pageSection === s.id ? 'bg-violet-50 text-violet-800' : 'text-gray-700 hover:bg-gray-100'}`}>
                 {s.label}
               </a>
             ))}
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
-              className="ml-1 rounded-full bg-purple-600 px-5 py-2 text-sm font-semibold text-white hover:bg-purple-700">
+              className="ml-1 rounded-full bg-violet-700 px-5 py-2 text-sm font-semibold text-white hover:bg-violet-800">
               Resume
             </a>
           </nav>
@@ -539,32 +539,39 @@ export default function Showcase() {
       </header>
 
       {/* Hero */}
-      <section className={`${WRAP} pt-14 sm:pt-20 pb-12`}>
-        <p className={EYEBROW}>AI engineering · system design</p>
-        <h1 className="mt-4 text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.02] max-w-5xl">
-          A prompt is a request.
-          <br />
-          <span className="text-purple-600">A workflow is a system.</span>
-        </h1>
-        <p className="mt-7 max-w-3xl text-xl sm:text-2xl text-gray-700 leading-relaxed">
-          Four projects, each built so a person can trust the result. The AI looks things up instead of guessing,
-          its output is checked before anyone sees it, and a person makes the final call. Pick a project and step
-          through it to see what each part does and why I built it that way.
-        </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          {SYSTEMS.map((s, i) => (
-            <a key={s.id} href={`#${s.id}`} onClick={e => { e.preventDefault(); goSystem(s.id); }}
-              className="group inline-flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-3.5 text-left hover:border-purple-400 hover:shadow-md transition-all">
-              <span className="font-mono text-sm text-gray-400 group-hover:text-purple-500">0{i + 1}</span>
-              <span className="text-lg font-bold text-gray-900">{s.name}</span>
-              <span className="text-purple-500 transition-transform group-hover:translate-x-0.5">→</span>
-            </a>
-          ))}
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-950 via-[#2a1065] to-indigo-950 text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-violet-500/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 left-1/4 h-[420px] w-[420px] rounded-full bg-indigo-500/20 blur-3xl" />
+        <div className={`${WRAP} relative pt-16 sm:pt-24 pb-16`}>
+          <p className="text-sm font-semibold uppercase tracking-wider text-violet-300">AI engineering · system design</p>
+          <h1 className="mt-4 text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.02] max-w-5xl">
+            A prompt is a request.
+            <br />
+            <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">A workflow is a system.</span>
+          </h1>
+          <p className="mt-7 max-w-3xl text-xl sm:text-2xl text-violet-100/90 leading-relaxed">
+            Four projects, each built so a person can trust the result. The AI looks things up instead of guessing,
+            its output is checked before anyone sees it, and a person makes the final call. Pick a project and step
+            through it to see what each part does and why I built it that way.
+          </p>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {SYSTEMS.map((s, i) => (
+              <a key={s.id} href={`#${s.id}`} onClick={e => { e.preventDefault(); goSystem(s.id); }}
+                className="group rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-left backdrop-blur hover:border-violet-300/60 hover:bg-white/10 transition-all">
+                <span className="flex items-center justify-between">
+                  <span className="font-mono text-sm text-violet-300">0{i + 1}</span>
+                  <span className="text-violet-200 transition-transform group-hover:translate-x-1">→</span>
+                </span>
+                <span className="mt-2 block text-xl font-bold">{s.name}</span>
+                <span className="mt-1 block text-sm text-violet-100/75">{s.tagline.split(/(?<=[.?]) /)[0]}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Projects */}
-      <section id="systems" className="border-t border-gray-200 scroll-mt-16">
+      <section id="systems" className="scroll-mt-16">
         <div className={`${WRAP} py-14`}>
           {SYSTEMS.map(s => <span key={s.id} id={s.id} className="block scroll-mt-20" aria-hidden="true" />)}
           <p className={EYEBROW}>The projects</p>
@@ -584,14 +591,14 @@ export default function Showcase() {
                         aria-selected={isActive}
                         onClick={() => goSystem(s.id)}
                         className={`w-full rounded-2xl px-4 py-3 text-left transition-colors
-                          ${isActive ? 'bg-gray-900 text-white shadow-lg' : 'bg-white border border-gray-200 text-gray-800 hover:border-purple-300 lg:border-transparent lg:bg-transparent lg:hover:bg-white'}`}
+                          ${isActive ? 'bg-gray-900 text-white shadow-lg' : 'bg-white border border-gray-200 text-gray-800 hover:border-violet-300 lg:border-transparent lg:bg-transparent lg:hover:bg-white'}`}
                       >
                         <span className="flex items-center gap-3">
-                          <span className={`font-mono text-sm ${isActive ? 'text-purple-300' : 'text-gray-400'}`}>0{i + 1}</span>
+                          <span className={`font-mono text-sm ${isActive ? 'text-violet-300' : 'text-gray-400'}`}>0{i + 1}</span>
                           <span className="text-lg font-bold whitespace-nowrap">{s.name}</span>
                         </span>
                         <span className={`mt-2.5 h-1 rounded-full bg-white/15 overflow-hidden ${isActive ? 'hidden lg:block' : 'hidden'}`}>
-                          <span className="block h-full rounded-full bg-purple-400 transition-all duration-500" style={{ width: `${pct}%` }} />
+                          <span className="block h-full rounded-full bg-violet-500 transition-all duration-500" style={{ width: `${pct}%` }} />
                         </span>
                       </button>
                     </li>
@@ -612,9 +619,9 @@ export default function Showcase() {
               />
               {nextSys && (
                 <button onClick={() => goSystem(nextSys.id)}
-                  className="mt-16 group flex w-full items-center justify-between rounded-3xl bg-gray-900 px-8 py-7 text-left text-white hover:bg-purple-700 transition-colors">
+                  className="mt-16 group flex w-full items-center justify-between rounded-3xl bg-gray-900 px-8 py-7 text-left text-white hover:bg-violet-800 transition-colors">
                   <span>
-                    <span className="block text-sm font-semibold uppercase tracking-wider text-purple-300 group-hover:text-purple-100">Next project</span>
+                    <span className="block text-sm font-semibold uppercase tracking-wider text-violet-300 group-hover:text-violet-100">Next project</span>
                     <span className="mt-1 block text-3xl font-extrabold">{nextSys.name}</span>
                   </span>
                   <span className="text-4xl transition-transform group-hover:translate-x-1">→</span>
@@ -639,10 +646,10 @@ export default function Showcase() {
                     onClick={() => setLoopStep(i)}
                     aria-pressed={loopStep === i}
                     className={`w-full flex items-center gap-4 rounded-2xl px-4 py-3.5 text-left transition-colors
-                      ${loopStep === i ? 'bg-purple-50 text-purple-900' : 'hover:bg-gray-50 text-gray-700'}`}
+                      ${loopStep === i ? 'bg-violet-50 text-violet-950' : 'hover:bg-gray-50 text-gray-700'}`}
                   >
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold
-                      ${loopStep === i ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-600'}`}>
+                      ${loopStep === i ? 'bg-violet-700 text-white' : 'bg-gray-100 text-gray-600'}`}>
                       {i + 1}
                     </span>
                     <span className="text-lg font-semibold">{s.step}</span>
@@ -652,7 +659,7 @@ export default function Showcase() {
               <li className="px-4 pt-3 text-base text-gray-500">↺ Corrections and grades feed the next build</li>
             </ol>
             <div className="rounded-3xl border border-gray-200 bg-gray-50/60 p-8 sm:p-10 self-start">
-              <p className="font-mono text-sm text-purple-600">step {loopStep + 1} of {BUILD_LOOP.length}</p>
+              <p className="font-mono text-sm text-violet-700">step {loopStep + 1} of {BUILD_LOOP.length}</p>
               <h3 className="mt-2 text-3xl font-extrabold tracking-tight">{BUILD_LOOP[loopStep].step}</h3>
               <p className="mt-5 text-xl text-gray-800 leading-relaxed">{BUILD_LOOP[loopStep].detail}</p>
               <div className="mt-7 rounded-2xl border border-gray-200 bg-white px-5 py-4">
@@ -661,11 +668,11 @@ export default function Showcase() {
               </div>
               <div className="mt-7 flex gap-3">
                 <button onClick={() => setLoopStep(Math.max(0, loopStep - 1))} disabled={loopStep === 0}
-                  className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-purple-400 disabled:opacity-40">
+                  className="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-base font-semibold text-gray-800 hover:border-violet-500 disabled:opacity-40">
                   ← Back
                 </button>
                 <button onClick={() => setLoopStep(Math.min(BUILD_LOOP.length - 1, loopStep + 1))} disabled={loopStep === BUILD_LOOP.length - 1}
-                  className="rounded-full bg-purple-600 px-5 py-2.5 text-base font-semibold text-white hover:bg-purple-700 disabled:opacity-40">
+                  className="rounded-full bg-violet-700 px-5 py-2.5 text-base font-semibold text-white hover:bg-violet-800 disabled:opacity-40">
                   Next →
                 </button>
               </div>
@@ -721,14 +728,14 @@ export default function Showcase() {
             to walk you through any of these projects live.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/#contact" className="rounded-full bg-purple-600 px-7 py-3.5 text-base font-semibold text-white hover:bg-purple-700">
+            <Link href="/#contact" className="rounded-full bg-violet-700 px-7 py-3.5 text-base font-semibold text-white hover:bg-violet-800">
               Contact me
             </Link>
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
-              className="rounded-full border border-gray-300 bg-white px-7 py-3.5 text-base font-semibold text-gray-800 hover:border-purple-400">
+              className="rounded-full border border-gray-300 bg-white px-7 py-3.5 text-base font-semibold text-gray-800 hover:border-violet-500">
               Download resume
             </a>
-            <Link href="/" className="rounded-full border border-gray-300 bg-white px-7 py-3.5 text-base font-semibold text-gray-800 hover:border-purple-400">
+            <Link href="/" className="rounded-full border border-gray-300 bg-white px-7 py-3.5 text-base font-semibold text-gray-800 hover:border-violet-500">
               Back to home
             </Link>
           </div>

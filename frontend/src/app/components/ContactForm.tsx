@@ -41,7 +41,7 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    'w-full px-4 py-3 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition-all placeholder:text-gray-400';
+    'w-full px-4 py-3 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all placeholder:text-gray-400';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" suppressHydrationWarning>
@@ -120,7 +120,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full py-3.5 px-6 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white text-sm font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center gap-2"
+        className="w-full py-3.5 px-6 bg-violet-700 hover:bg-violet-800 disabled:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center gap-2"
       >
         {status === 'loading' ? (
           <>
