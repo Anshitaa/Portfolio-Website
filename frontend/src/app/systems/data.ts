@@ -49,6 +49,8 @@ export interface System {
   repo?: string;
   liveDemo?: string;
   liveSite?: string;
+  liveLabel?: string;
+  liveNote?: string;
   promptingWouldBe: string;
   thisDoes: string;
   nodes: PipelineNode[];
@@ -119,6 +121,8 @@ export const SYSTEMS: System[] = [
     tagline: 'Workforce-risk platform where an agent, a model and an HR reviewer share one audited state.',
     repo: 'https://github.com/Anshitaa/TalentLens',
     liveSite: 'https://talentlens-demo.vercel.app',
+    liveLabel: 'Open the live dashboard',
+    liveNote: 'Read-only demo on synthetic data: React on Vercel, FastAPI on Render, PostgreSQL on Neon. The first load can take up to a minute while the free API wakes.',
     promptingWouldBe: 'Paste an employee table into a chat window and ask "who is likely to quit?"',
     thisDoes:
       'Streams 2M+ HR events into a 4-schema warehouse, scores every employee with an explainable model, audits it for bias and drift, and lets a ReAct agent answer questions using live SQL and policy retrieval. Every human override is logged and feeds the next retrain.',
@@ -225,6 +229,9 @@ export const SYSTEMS: System[] = [
     name: 'Docu-Sync',
     tagline: 'Agentic pipeline that sees a UI change, finds the right docs, rewrites them and opens a pull request for a human to merge.',
     repo: 'https://github.com/Anshitaa/DocumentSync',
+    liveSite: 'https://docusync-demo.onrender.com',
+    liveLabel: 'Try the live demo',
+    liveNote: 'Runs the real pipeline on sample or uploaded screenshots: SSIM, Gemini Vision, RAG over a sample README and the doc writer. Flask in Docker on Render. The pull request step shows the diff it would commit. The first load can take up to a minute while the free service wakes.',
     promptingWouldBe: 'Upload two screenshots to a chatbot, ask it to "update my README", and copy-paste whatever comes back.',
     thisDoes:
       'Grounds a vision model with pixel-level SSIM, retrieves only the README sections that matter, forces structured JSON with a confidence score, opens a PR instead of writing to main, and scores its own output with two rubrics: 6 dimensions for change detection, 5 for update generation.',

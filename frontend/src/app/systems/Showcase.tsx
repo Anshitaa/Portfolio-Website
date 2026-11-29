@@ -223,7 +223,7 @@ function SystemSection({ system }: { system: System }) {
             <a href={system.liveSite} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Open the live dashboard
+              {system.liveLabel ?? 'Open the live demo'}
             </a>
           )}
           {system.repo && (
@@ -233,10 +233,8 @@ function SystemSection({ system }: { system: System }) {
             </a>
           )}
         </div>
-        {system.liveSite && (
-          <p className="mt-2 text-xs text-gray-500">
-            Read-only demo on synthetic data: React on Vercel, FastAPI on Render, PostgreSQL on Neon. The first load can take up to a minute while the free API wakes.
-          </p>
+        {system.liveNote && (
+          <p className="mt-2 max-w-3xl text-xs text-gray-500">{system.liveNote}</p>
         )}
       </div>
 
