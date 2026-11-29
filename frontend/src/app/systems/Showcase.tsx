@@ -233,6 +233,14 @@ function SystemSection(props: TourProps) {
               {system.liveLabel ?? 'Open the live demo'}
             </a>
           )}
+          {system.liveDemo && !system.liveSite && (
+            <a href={`#live-${system.id}`}
+              onClick={e => { e.preventDefault(); document.getElementById(`live-${system.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}
+              className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              Try the live demo ↓
+            </a>
+          )}
           {system.repo && (
             <a href={system.repo} target="_blank" rel="noopener noreferrer"
               className="text-sm font-medium text-purple-600 hover:text-purple-800">
@@ -259,7 +267,11 @@ function SystemSection(props: TourProps) {
         </div>
       </div>
 
-      {system.liveDemo && <LiveDemo key={`d-${system.id}`} api={system.liveDemo} />}
+      {system.liveDemo && (
+        <div id={`live-${system.id}`} className="scroll-mt-24">
+          <LiveDemo key={`d-${system.id}`} api={system.liveDemo} />
+        </div>
+      )}
 
       <Gallery key={`g-${system.id}`} system={system} />
 

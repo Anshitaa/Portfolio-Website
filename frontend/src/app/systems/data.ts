@@ -328,6 +328,7 @@ export const SYSTEMS: System[] = [
     tagline: 'Real-time fraud and credit-risk scoring where every decision carries an explanation, a counterfactual and a fairness check.',
     repo: 'https://github.com/Anshitaa/CreditPulse',
     liveDemo: 'https://creditpulse-demo.onrender.com',
+    liveNote: 'The live demo below scores a synthetic transaction with the trained XGBoost model and shows its SHAP reason codes. FastAPI in Docker on Render.',
     promptingWouldBe: 'Ask an LLM whether a transaction "looks fraudulent".',
     thisDoes:
       'Scores streaming transactions with pre-computed features, routes them into FRAUD / REVIEW / CLEAR bands, generates the counterfactual a regulator would ask for, and gives analysts an agent that can only answer with tools and cited regulation.',
