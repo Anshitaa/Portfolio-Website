@@ -29,9 +29,11 @@ interface Props {
   cursor: number; // replay progress; -1 = idle
   running: boolean;
   onSelect: (id: string) => void;
+  /** Guided-tour mode: show a packet on the current step and pulse that node. */
+  tour?: boolean;
 }
 
-export default function ArchitectureDiagram({ system, selected, cursor, running, onSelect }: Props) {
+export default function ArchitectureDiagram({ system, selected, cursor, running, onSelect, tour = false }: Props) {
   const { lanes, pos, edges } = system.diagram;
   const maxCol = Math.max(...Object.values(pos).map(([c]) => c));
   const width = PAD_X + maxCol * COL_GAP + NODE_W + 24;
@@ -126,7 +128,7 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
         const y = PAD_Y + row * ROW_GAP;
         const s = LAYER_STYLES[n.layer];
         const isSel = n.id === selected;
-        const active = running && cursor === i;
+        const active = (running || tour) && cursor === i;
         const done = cursor >= i && cursor >= 0;
         return (
           <g
@@ -164,6 +166,26 @@ export default function ArchitectureDiagram({ system, selected, cursor, running,
           </g>
         );
       })}
+      {/* Packet: travels to the current step in tour mode */}
+      {tour && cursor >= 0 && (() => {
+        const [c, r] = pos[system.nodes[cursor].id];
+        const p = center(c, r);
+        const px = p.x;
+        const py = p.y - NODE_H / 2;
+        return (
+          <g
+            style={{ transform: `translate(${px}px, ${py}px)` }}
+            className="transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+            aria-hidden="true"
+            pointerEvents="none"
+          >
+            <circle r={13} fill="#7c3aed" opacity={0.18}>
+              <animate attributeName="r" values="9;16;9" dur="1.4s" repeatCount="indefinite" />
+            </circle>
+            <circle r={6.5} fill="#7c3aed" stroke="#ffffff" strokeWidth={2} />
+          </g>
+        );
+      })()}
     </svg>
   );
 }

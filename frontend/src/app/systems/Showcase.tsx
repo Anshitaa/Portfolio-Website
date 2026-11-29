@@ -2,84 +2,76 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BUILD_LOOP, LAYER_STYLES, PRIMITIVES, SYSTEMS, type GalleryImage, type Layer, type System } from './data';
 import ArchitectureDiagram from './ArchitectureDiagram';
 import LiveDemo from './LiveDemo';
 
-const STEP_MS = 900;
 
-// ─── Pipeline diagram + replay ───────────────────────────────────────────────
+// ─── Guided tour: diagram + step card ────────────────────────────────────────
 
-function Pipeline({ system }: { system: System }) {
-  const [selected, setSelected] = useState(system.nodes[0].id);
-  const [running, setRunning] = useState(false);
-  const [cursor, setCursor] = useState(-1); // index of the node the replay has reached
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const logRef = useRef<HTMLDivElement>(null);
+const AUTOPLAY_MS = 2600;
 
-  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
+interface TourProps {
+  system: System;
+  step: number;
+  setStep: (i: number) => void;
+  onNext: () => void;  // past the last step: go to the next system
+  onPrev: () => void;  // before the first step: go to the previous system
+  nextName?: string;
+  prevName?: string;
+}
 
-  useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' });
-  }, [cursor]);
-
-  const run = () => {
-    if (timer.current) clearInterval(timer.current);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setCursor(system.nodes.length - 1);
-      return;
-    }
-    setRunning(true);
-    setCursor(0);
-    setSelected(system.nodes[0].id);
-    let i = 0;
-    timer.current = setInterval(() => {
-      i += 1;
-      if (i >= system.nodes.length) {
-        if (timer.current) clearInterval(timer.current);
-        setRunning(false);
-        return;
-      }
-      setCursor(i);
-      setSelected(system.nodes[i].id);
-    }, STEP_MS);
-  };
-
-  const node = system.nodes.find(n => n.id === selected) ?? system.nodes[0];
+function Tour({ system, step, setStep, onNext, onPrev, nextName, prevName }: TourProps) {
+  const [playing, setPlaying] = useState(false);
+  const total = system.nodes.length;
+  const node = system.nodes[step] ?? system.nodes[0];
   const style = LAYER_STYLES[node.layer];
+  const last = step === total - 1;
+
+  // Autoplay walks this system only, then stops on the last step
+  useEffect(() => {
+    if (!playing) return;
+    if (last) { setPlaying(false); return; }
+    const t = setTimeout(() => setStep(step + 1), AUTOPLAY_MS);
+    return () => clearTimeout(t);
+  }, [playing, step, last, setStep]);
+
+  useEffect(() => { setPlaying(false); }, [system.id]);
+
+  const next = () => { setPlaying(false); if (last) onNext(); else setStep(step + 1); };
+  const prev = () => { setPlaying(false); if (step === 0) onPrev(); else setStep(step - 1); };
 
   return (
-    <div className="space-y-6">
+    <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
       {/* Diagram */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
+      <div className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <p className="text-xs font-medium uppercase tracking-wider text-gray-500">
-            System architecture · click any component
+            Follow one request through the system · or click any component
           </p>
           <button
-            onClick={run}
-            disabled={running}
-            className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-purple-700 disabled:opacity-60 transition-colors"
+            onClick={() => { if (last) setStep(0); setPlaying(p => !p); }}
+            className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-purple-700 transition-colors"
+            aria-pressed={playing}
           >
-            <span className={`h-1.5 w-1.5 rounded-full ${running ? 'bg-emerald-400 animate-pulse' : 'bg-white'}`} />
-            {running ? 'Running…' : cursor >= 0 ? 'Replay pipeline' : 'Run pipeline'}
+            <span className={`h-1.5 w-1.5 rounded-full ${playing ? 'bg-emerald-400 animate-pulse' : 'bg-white'}`} />
+            {playing ? 'Pause' : last ? 'Replay' : 'Play'}
           </button>
         </div>
 
         <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
           <ArchitectureDiagram
             system={system}
-            selected={selected}
-            cursor={cursor}
-            running={running}
-            onSelect={setSelected}
+            selected={node.id}
+            cursor={step}
+            running={false}
+            tour
+            onSelect={id => { setPlaying(false); setStep(system.nodes.findIndex(n => n.id === id)); }}
           />
         </div>
         <p className="mt-2 text-xs text-gray-500 sm:hidden">Scroll sideways to see the whole system →</p>
 
-        {/* Legend */}
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
           {(Object.keys(LAYER_STYLES) as Layer[])
             .filter(l => system.nodes.some(n => n.layer === l))
@@ -96,17 +88,21 @@ function Pipeline({ system }: { system: System }) {
         </div>
       </div>
 
-      <div className={`grid gap-6 ${cursor >= 0 ? 'lg:grid-cols-2' : ''}`}>
-        {/* Detail panel */}
-        <aside className="rounded-2xl border border-gray-200 bg-white p-6" aria-live="polite">
-          <div className="flex items-center gap-3">
-            <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${style.chip}`}>
-              {style.label}
-            </span>
-            <p className="text-xs font-mono text-gray-600">{node.tech}</p>
-          </div>
-          <h4 className="mt-3 text-lg font-semibold text-gray-900">{node.label}</h4>
-          <dl className={`mt-4 grid gap-4 text-[15px] ${cursor >= 0 ? '' : 'md:grid-cols-3'}`}>
+      {/* Step card */}
+      <div className="border-t border-gray-100 bg-gray-50/70 p-5 sm:p-7" aria-live="polite">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="font-mono text-xs font-semibold text-purple-600">
+            Step {step + 1} of {total}
+          </span>
+          <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${style.chip}`}>
+            {style.label}
+          </span>
+          <span className="text-xs font-mono text-gray-600">{node.tech}</span>
+        </div>
+
+        <div key={node.id} className="animate-[fadeIn_.35s_ease-out] motion-reduce:animate-none">
+          <h4 className="mt-3 text-2xl font-bold tracking-tight text-gray-900">{node.label}</h4>
+          <dl className={`mt-4 grid gap-5 text-[15px] ${node.tradeoff ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500">What it does</dt>
               <dd className="mt-1 text-gray-800 leading-relaxed">{node.what}</dd>
@@ -122,29 +118,39 @@ function Pipeline({ system }: { system: System }) {
               </div>
             )}
           </dl>
-        </aside>
+          <p className="mt-5 rounded-lg bg-gray-950 px-4 py-2.5 font-mono text-[13px] text-gray-200">
+            <span className="text-purple-300">→ </span>{node.emits}
+          </p>
+        </div>
 
-        {/* Replay log */}
-        {cursor >= 0 && (
-          <div>
-            <div
-              ref={logRef}
-              className="max-h-72 overflow-y-auto rounded-2xl bg-gray-950 p-5 font-mono text-[13px] leading-relaxed"
-            >
-              {system.nodes.slice(0, cursor + 1).map((n, i) => (
-                <div key={n.id} className="flex gap-2 animate-[fadeIn_.3s_ease-out]">
-                  <span className="text-gray-700 shrink-0">[{String(i + 1).padStart(2, '0')}]</span>
-                  <span className="text-purple-300 shrink-0">{n.label.toLowerCase().replace(/[^a-z0-9]+/g, '_')}</span>
-                  <span className="text-gray-300">{n.emits}</span>
-                </div>
-              ))}
-              {running && <span className="inline-block h-3 w-1.5 bg-gray-400 animate-pulse" />}
-            </div>
-            <p className="mt-2 text-xs text-gray-500">
-              Replay of the documented pipeline. Values come from the repo&apos;s README and source, not a live call.
-            </p>
+        {/* Step controls */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button
+            onClick={prev}
+            disabled={step === 0 && !prevName}
+            className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-800 hover:border-purple-400 disabled:opacity-40"
+          >
+            ← {step === 0 && prevName ? prevName : 'Previous'}
+          </button>
+          <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
+            {system.nodes.map((n, i) => (
+              <button
+                key={n.id}
+                tabIndex={-1}
+                onClick={() => { setPlaying(false); setStep(i); }}
+                className={`h-2 rounded-full transition-all ${i === step ? 'w-6 bg-purple-600' : i < step ? 'w-2 bg-purple-300' : 'w-2 bg-gray-300'}`}
+              />
+            ))}
           </div>
-        )}
+          <button
+            onClick={next}
+            disabled={last && !nextName}
+            className="rounded-full bg-purple-600 px-4 py-2 text-sm font-semibold text-white hover:bg-purple-700 disabled:opacity-40"
+          >
+            {last && nextName ? `Next system: ${nextName}` : 'Next step'} →
+          </button>
+        </div>
+        <p className="mt-3 text-xs text-gray-500">Tip: use the ← and → keys to step through.</p>
       </div>
     </div>
   );
@@ -213,7 +219,8 @@ function Gallery({ system }: { system: System }) {
 
 // ─── One system section ──────────────────────────────────────────────────────
 
-function SystemSection({ system }: { system: System }) {
+function SystemSection(props: TourProps) {
+  const { system } = props;
   return (
     <div className="space-y-8">
       <div className="max-w-3xl">
@@ -238,6 +245,8 @@ function SystemSection({ system }: { system: System }) {
         )}
       </div>
 
+      <Tour {...props} />
+
       {/* Prompting vs system */}
       <div className="grid md:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-5">
@@ -251,8 +260,6 @@ function SystemSection({ system }: { system: System }) {
       </div>
 
       {system.liveDemo && <LiveDemo key={`d-${system.id}`} api={system.liveDemo} />}
-
-      <Pipeline key={system.id} system={system} />
 
       <Gallery key={`g-${system.id}`} system={system} />
 
@@ -299,14 +306,58 @@ function SystemSection({ system }: { system: System }) {
 
 export default function Showcase() {
   const [active, setActive] = useState(SYSTEMS[0].id);
+  const [step, setStep] = useState(0);
   const [loopStep, setLoopStep] = useState(0);
-  const system = SYSTEMS.find(s => s.id === active) ?? SYSTEMS[0];
+  const sysIndex = Math.max(0, SYSTEMS.findIndex(s => s.id === active));
+  const system = SYSTEMS[sysIndex];
+  const nextSys = SYSTEMS[sysIndex + 1];
+  const prevSys = SYSTEMS[sysIndex - 1];
+  const tourRef = useRef<HTMLDivElement>(null);
 
-  // Deep links from the homepage: /systems#talentlens opens that system's tab
+  // Deep links from the homepage: /systems#talentlens opens that system
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (SYSTEMS.some(s => s.id === id)) setActive(id);
+    const fromHash = () => {
+      const id = window.location.hash.slice(1);
+      if (SYSTEMS.some(s => s.id === id)) { setActive(id); setStep(0); }
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
   }, []);
+
+  const goSystem = useCallback((id: string, atEnd = false) => {
+    const target = SYSTEMS.find(s => s.id === id);
+    if (!target) return;
+    setActive(id);
+    setStep(atEnd ? target.nodes.length - 1 : 0);
+    history.replaceState(null, '', `#${id}`);
+    tourRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const goNext = useCallback(() => {
+    if (step < system.nodes.length - 1) setStep(step + 1);
+    else if (nextSys) goSystem(nextSys.id);
+  }, [step, system, nextSys, goSystem]);
+
+  const goPrev = useCallback(() => {
+    if (step > 0) setStep(step - 1);
+    else if (prevSys) goSystem(prevSys.id, true);
+  }, [step, prevSys, goSystem]);
+
+  // Arrow keys step through the tour while it is on screen
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const t = e.target;
+      if (t instanceof Element && t.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const r = tourRef.current?.getBoundingClientRect();
+      if (!r || r.bottom < 80 || r.top > window.innerHeight - 80) return;
+      e.preventDefault();
+      if (e.key === 'ArrowRight') goNext(); else goPrev();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [goNext, goPrev]);
 
   return (
     <main className="min-h-screen bg-[#fafafa] text-gray-900">
@@ -401,23 +452,68 @@ export default function Showcase() {
         <p className="text-sm font-medium text-purple-600">The systems</p>
         <h2 className="mt-2 text-3xl font-bold tracking-tight">Drawn as they are built</h2>
 
-        <div role="tablist" className="mt-8 flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
-          {SYSTEMS.map(s => (
-            <button
-              key={s.id}
-              role="tab"
-              aria-selected={active === s.id}
-              onClick={() => setActive(s.id)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors
-                ${active === s.id ? 'bg-gray-900 text-white' : 'bg-white border border-gray-200 text-gray-700 hover:border-gray-400'}`}
-            >
-              {s.name}
-            </button>
-          ))}
-        </div>
+        <p className="mt-3 max-w-2xl text-gray-700">
+          Pick a system, then step through it. A request moves through the diagram one component at a time,
+          and each step says what that part does and why I built it that way.
+        </p>
 
-        <div className="mt-8">
-          <SystemSection system={system} />
+        <div ref={tourRef} className="mt-8 grid gap-8 lg:grid-cols-[230px_1fr] scroll-mt-20">
+          {/* Rail: systems and progress */}
+          <nav aria-label="Systems" className="lg:sticky lg:top-24 lg:self-start">
+            <ol role="tablist" className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible lg:gap-1">
+              {SYSTEMS.map((s, i) => {
+                const isActive = s.id === active;
+                const pct = isActive ? ((step + 1) / s.nodes.length) * 100 : 0;
+                return (
+                  <li key={s.id} className="shrink-0">
+                    <button
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => goSystem(s.id)}
+                      className={`w-full rounded-xl px-3.5 py-2.5 text-left transition-colors
+                        ${isActive ? 'bg-gray-900 text-white' : 'bg-white border border-gray-200 text-gray-800 hover:border-gray-400 lg:border-transparent lg:bg-transparent lg:hover:bg-white'}`}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span className={`font-mono text-[11px] ${isActive ? 'text-purple-300' : 'text-gray-400'}`}>0{i + 1}</span>
+                        <span className="text-sm font-semibold whitespace-nowrap">{s.name}</span>
+                      </span>
+                      <span className={`mt-2 h-1 rounded-full bg-white/15 overflow-hidden ${isActive ? 'hidden lg:block' : 'hidden'}`}>
+                        <span className="block h-full rounded-full bg-purple-400 transition-all duration-500" style={{ width: `${pct}%` }} />
+                      </span>
+                    </button>
+                    {isActive && (
+                      <ol className="mt-2 mb-3 hidden lg:block border-l border-gray-200 ml-5 space-y-0.5">
+                        {s.nodes.map((n, j) => (
+                          <li key={n.id}>
+                            <button
+                              onClick={() => setStep(j)}
+                              aria-current={j === step ? 'step' : undefined}
+                              className={`-ml-px block w-full border-l-2 py-1 pl-3 text-left text-[13px] transition-colors
+                                ${j === step ? 'border-purple-600 font-semibold text-purple-700' : j < step ? 'border-transparent text-gray-500 hover:text-gray-900' : 'border-transparent text-gray-600 hover:text-gray-900'}`}
+                            >
+                              {n.label}
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
+          <div className="min-w-0">
+            <SystemSection
+              system={system}
+              step={step}
+              setStep={setStep}
+              onNext={goNext}
+              onPrev={goPrev}
+              nextName={nextSys?.name}
+              prevName={prevSys?.name}
+            />
+          </div>
         </div>
       </section>
 
